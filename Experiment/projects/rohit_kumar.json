@@ -67,7 +67,7 @@
       "isRecentTwo": false,
       "bulletsProvided": true,
       "bullets": [
-        "Built AI personalization in RBC's mobile banking app for 1.5M+ users, delivering 2B+ insights across spending analysis, automatic savings, budgeting and cash-flow forecasting.",
+        "Built AI personalization in RBC's mobile banking app for 1.5M+ users, generating personalized insights across spending analysis, automatic savings, budgeting and cash-flow forecasting.",
         "Designed and developed the core payment routing algorithms that selected rails and settlement paths for client-initiated transfers across the bank's channels.",
         "Engineered the transaction categorisation and insight-generation path so incoming activity was classified and scored in near real time before it reached the customer's screen.",
         "Delivered the backend services behind the in-app insights, budgets and forecast surfaces, holding latency and correctness under the volumes retail banking runs at.",

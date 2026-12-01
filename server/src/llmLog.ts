@@ -218,7 +218,15 @@ export function llmErrorStatus(err: unknown): number | undefined {
  * True for transient LLM errors worth a short retry: rate limits (429, common on
  * free/shared OpenRouter pools) and upstream 5xx hiccups.
  */
+/** The OpenAI SDK's APIConnectionError (not its timeout subclass, which would double a long wait). */
+export function isConnectionDrop(err: unknown): boolean {
+  return err instanceof Error && err.message === "Connection error.";
+}
+
 export function isTransientLlmError(err: unknown): boolean {
+  // Network drop ("Connection error.", no HTTP status). The SDK already retried it twice within
+  // a second or two; one more try after a pause outlasts the short outages seen on 2026-12-01.
+  if (isConnectionDrop(err)) return true;
   const s = llmErrorStatus(err);
   return s === 429 || s === 500 || s === 502 || s === 503 || s === 504;
 }

@@ -155,7 +155,8 @@ export type ArtifactKey =
   | "answers_json"
   | "answers_md"
   | "metadata_json"
-  | "job_description_txt";
+  | "job_description_txt"
+  | "resume_review_txt";
 
 export type ArtifactStatus = "completed" | "failed" | "skipped";
 
@@ -305,6 +306,8 @@ export type InterviewEvent = {
 
 export type ResultJson = {
   id: string;
+  /** Summary of the read-only résumé check (full report in resume_review.txt). */
+  resume_check?: { issues: number; high: number; fit: string; fixed?: boolean; remaining?: number };
   run_uuid?: string;
   created_at: string;
   company_name: string;

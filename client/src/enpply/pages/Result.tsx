@@ -531,9 +531,19 @@ export default function Result() {
                   </td>
                   <td>
                     {canOpen ? (
-                      <a href={artifactOpenHref(fn)} target="_blank" rel="noreferrer">
-                        {fn.endsWith(".pdf") ? "View PDF" : "Open"}
-                      </a>
+                      <>
+                        <a href={artifactOpenHref(fn)} target="_blank" rel="noreferrer">
+                          {fn.endsWith(".pdf") ? "View PDF" : "Open"}
+                        </a>
+                        {k === "resume_pdf" && (
+                          <>
+                            {" · "}
+                            <a href={artifactOpenHref(fn.replace(/\.pdf$/i, "") + ".docx")} download>
+                              Word (editable)
+                            </a>
+                          </>
+                        )}
+                      </>
                     ) : (
                       "—"
                     )}

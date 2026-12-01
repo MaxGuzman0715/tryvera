@@ -326,10 +326,21 @@ async function handleGetState({ jobLink }, tabId) {
       // Only when nothing is shown, or what's shown is another posting's run: a
       // newer run of this same posting (a regenerate) is never swapped back.
       const foreign = !session?.appId || (run && !samePosting(run.job_link, jobLink));
-      if (own && foreign && own.id !== session?.appId) {
+      // A local record can still point at the ORIGINAL run after a Force
+      // regenerate saved the new one under another URL of the same posting (job
+      // page vs apply page, jobright link): the newest completed run wins.
+      const older = run && own && String(own.created_at || "") > String(run.created_at || "");
+      if (own && (foreign || older) && own.id !== session?.appId) {
         session = await saveSession(jobLink, profileId, { appId: own.id, runUuid: own.run_uuid, status: own.status });
         if (tabId != null) await saveTabSession(tabId, { appId: own.id, runUuid: own.run_uuid, status: own.status, profileId, jobLink });
-      } else if (!own && run && foreign && companyConflict(jobLink, run.company_name)) {
+      } else if (
+        !own && run && foreign &&
+        // A run whose company came out "Unknown" never conflicts by name, so
+        // also drop it when both links carry a jobright id and the ids differ:
+        // an "Unknown" JobDiva run was riding the tab anchor onto every new job.
+        (companyConflict(jobLink, run.company_name) ||
+          (pageJobId && jobIdOf(run.job_link) && jobIdOf(run.job_link) !== pageJobId))
+      ) {
         await forgetSession(jobLink, profileId);
         if (tabId != null && (await getTabSession(tabId))?.appId === run.id) await clearTabSession(tabId);
         session = null;
@@ -359,7 +370,7 @@ async function persistRun(tabId, jobLink, profileId, patch) {
 }
 
 /** Kick off a fresh generation, or rerun the existing one for this job. */
-async function handleGenerate({ jobLink, jobDescription, applyForm, genResume, genCoverLetter, aiPlatform, companyName, roleName }, tabId) {
+async function handleGenerate({ jobLink, jobDescription, applyForm, genResume, genCoverLetter, aiPlatform, checkResume, companyName, roleName }, tabId) {
   const profileId = await getSelectedProfile();
   if (!profileId) return { ok: false, error: "No profile selected. Open the Tryvify popup and pick a profile." };
   if (!jobDescription || !jobDescription.trim()) {
@@ -387,6 +398,7 @@ async function handleGenerate({ jobLink, jobDescription, applyForm, genResume, g
       ignore_duplicate_check: false,
       // AI training / expert platform résumé (separate prompt on the server); absent otherwise.
       ...(aiPlatform ? { ai_platform: true } : {}),
+      ...(checkResume ? { check_resume: true } : {}),
       // Manual company/role for a log-only run → server skips extraction.
       ...(companyName && roleName ? { company_name: companyName, role_name: roleName } : {}),
     });
@@ -412,6 +424,7 @@ async function handleGenerate({ jobLink, jobDescription, applyForm, genResume, g
             gen_answers: false,
             gen_fit_answer: false,
             ...(aiPlatform ? { ai_platform: true } : {}),
+      ...(checkResume ? { check_resume: true } : {}),
           });
           const saved = await persistRun(tabId, jobLink, profileId, {
             appId: res.id || existing.appId,
@@ -521,7 +534,7 @@ async function createQaSlot({ jobLink, jobDescription, applyForm }, tabId) {
  * profile), the server appends "-1" (then -2, …) to the new run's role so it's
  * distinct (suffix_on_duplicate).
  */
-async function handleRegenerate({ jobLink, jobDescription, applyForm, genResume, genCoverLetter, aiPlatform, companyName, roleName }, tabId) {
+async function handleRegenerate({ jobLink, jobDescription, applyForm, genResume, genCoverLetter, aiPlatform, checkResume, companyName, roleName }, tabId) {
   const profileId = await getSelectedProfile();
   if (!profileId) return { ok: false, error: "No profile selected. Open the Tryvify popup and pick a profile." };
   if (!jobDescription || !jobDescription.trim()) {
@@ -540,6 +553,7 @@ async function handleRegenerate({ jobLink, jobDescription, applyForm, genResume,
       // Don't dead-end on a duplicate; make a distinct "-N" run instead.
       suffix_on_duplicate: true,
       ...(aiPlatform ? { ai_platform: true } : {}),
+      ...(checkResume ? { check_resume: true } : {}),
       // Manual company/role for a log-only re-log → server skips extraction.
       ...(companyName && roleName ? { company_name: companyName, role_name: roleName } : {}),
     });
@@ -710,6 +724,8 @@ async function handleStatus({ appId, jobLink }, tabId) {
       roleName: row.role_name || "",
       generationError: row.generation_error || "",
       artifactStatus: result?.artifact_status || null,
+      // Résumé check summary (null when the check did not run).
+      resumeCheck: result?.resume_check || null,
       outputFolderAbs,
       outputFolder,
       copyPath,
@@ -729,7 +745,11 @@ async function handleArtifact({ appId, key }) {
   if (!appId) return { ok: false, error: "No generated run for this page yet." };
   try {
     const result = await getApplication(appId);
-    const name = result?.artifacts?.[key] || "";
+    // "resume_docx" is the Word copy beside the résumé PDF (the server builds it on request).
+    const name =
+      key === "resume_docx"
+        ? (result?.artifacts?.resume_pdf ? result.artifacts.resume_pdf.replace(/\.pdf$/i, "") + ".docx" : "")
+        : result?.artifacts?.[key] || "";
     if (!name) return { ok: false, error: "That document was not generated for this run." };
     const { blob, filename, contentType } = await fetchArtifactBlob(appId, name);
     const dataUrl = await blobToDataUrl(blob);
@@ -990,6 +1010,12 @@ async function handleDownload({ appId }) {
     const coverName = has("cover_letter_pdf");
     const jdName = has("job_description_txt");
     if (resumeName) targets.push(resumeName);
+    // Editable Word copy beside the PDF (the server builds it on request).
+    const docxName = resumeName ? resumeName.replace(/\.pdf$/i, "") + ".docx" : "";
+    if (docxName) targets.push(docxName);
+    // The résumé check report, when the check ran.
+    const reviewName = status.resume_review_txt === "completed" ? artifacts.resume_review_txt : "";
+    if (reviewName) targets.push(reviewName);
     if (coverName) targets.push(coverName);
     // The captured job description, saved alongside the docs as a .txt artifact.
     if (jdName) targets.push(jdName);
@@ -1030,7 +1056,8 @@ async function handleDownload({ appId }) {
           }
         }
       } catch (e) {
-        failed.push({ name, error: e?.message || String(e) });
+        // A missing Word copy (e.g. a server without .docx support) is not an error worth showing.
+        if (name !== docxName) failed.push({ name, error: e?.message || String(e) });
       }
     }
     if (saved.length === 0) {

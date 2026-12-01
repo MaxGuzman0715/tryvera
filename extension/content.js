@@ -1901,6 +1901,7 @@
                     <label class="chip" id="grRow"><input type="checkbox" id="gr" /> Résumé</label>
                     <label class="chip"><input type="checkbox" id="gc" /> Cover letter</label>
                     <label class="chip" id="aiRow" title="For AI training / expert platforms (Terac, Mercor, Handshake AI, Outlier…): a shorter résumé written for their screeners. Normal job applications keep the usual résumé."><input type="checkbox" id="aiPlat" /> AI platform</label>
+                    <label class="chip" id="ckRow" title="After the résumé is written, the app checks it for obvious misalignments (the job's field in the current job, wrong employer facts, odd figures) and fixes them with the same rules the résumé was written under. What changed is listed in resume_review.txt. Adds about 2 minutes and 2-3 cents."><input type="checkbox" id="ckRes" /> Check &amp; fix</label>
                   </div>
                   <label class="row" id="baseRow"><input type="checkbox" id="base" /> Use my base résumé instead</label>
                   <div class="btnrow">
@@ -2078,7 +2079,7 @@
 
   dlBtn.disabled = true; // enabled once a run exists for this page
   hdProf.classList.add("hidden"); // shown once signed in (profile known)
-  const grEl = $("gr"), gcEl = $("gc"), baseEl = $("base"), grRow = $("grRow"), aiEl = $("aiPlat");
+  const grEl = $("gr"), gcEl = $("gc"), baseEl = $("base"), grRow = $("grRow"), aiEl = $("aiPlat"); const ckEl = $("ckRes");
   const manualToggleBtn = $("manualToggle"), manualFields = $("manualFields"), manualCompanyEl = $("manualCompany"), manualRoleEl = $("manualRole");
   const genToggles = $("genToggles"), genSecText = $("genSecText"), baseRow = $("baseRow"), qaSplit = $("qaSplit");
   const brandLogo = $("brandLogo"), brandTtl = $("brandTtl"), panelEl = $("panel"), fabTxt = $("fabtxt");
@@ -2706,9 +2707,16 @@
       taken.add(resumeInput);
       // "Use base resume" → attach the uploaded base PDF instead of the
       // per-job generated résumé.
-      out.resume = baseEl.checked
-        ? await attachBaseResumeToInput(resumeInput)
-        : await attachDocToInput(resumeInput, "resume_pdf", "resume.pdf");
+      // Otherwise the Word copy (.docx), unless this upload field only takes PDFs;
+      // the PDF is also the fallback when the Word copy can't be fetched or attached.
+      if (baseEl.checked) {
+        out.resume = await attachBaseResumeToInput(resumeInput);
+      } else {
+        const accept = (resumeInput.getAttribute("accept") || "").toLowerCase();
+        const wordOk = !accept || /docx|msword|wordprocessingml|\.doc\b/.test(accept);
+        out.resume = wordOk ? await attachDocToInput(resumeInput, "resume_docx", "resume.docx") : null;
+        if (!out.resume?.ok) out.resume = await attachDocToInput(resumeInput, "resume_pdf", "resume.pdf");
+      }
     }
 
     // Only attach the CV if the flag is on, it exists for this run, AND there's
@@ -3674,6 +3682,8 @@
     queued: "Queued…",
     extracting_keywords: "Reading the job…",
     generating_resume: "Writing résumé…",
+    checking_resume: "Checking résumé for misalignments…",
+    fixing_resume: "Fixing the flagged lines…",
     generating_cover_letter: "Writing cover letter…",
     generating_answers: "Answering questions…",
     completed: "Done",
@@ -3724,7 +3734,17 @@
           "ok",
         );
       } else {
-        setStatus(`Done${who ? ": " + who : ""}. Ready to fill.`, "ok");
+        const ck = res.resumeCheck;
+        let ckNote = "";
+        if (ck && !ck.issues) ckNote = " Check found no obvious issues.";
+        else if (ck && ck.fixed)
+          ckNote = ` Check found ${ck.issues} issue${ck.issues === 1 ? "" : "s"} and fixed them${
+            ck.remaining ? `; ${ck.remaining} still flagged, see resume_review.txt` : ""
+          }.`;
+        else if (ck) ckNote = ` Check found ${ck.issues} issue${ck.issues === 1 ? "" : "s"} (not fixed): press Download and read resume_review.txt.`;
+        const fitNote = ck?.fit ? ` Fit: ${ck.fit}` : "";
+        const warn = !!(ck && (ck.fit || (ck.issues && (!ck.fixed || ck.remaining))));
+        setStatus(`Done${who ? ": " + who : ""}.${ckNote}${fitNote}`, warn ? "err" : "ok");
       }
       markGenerated();
       showCopyPath(res.copyPath, res.copyPathIsLocal);
@@ -3827,6 +3847,7 @@
       genResume,
       genCoverLetter,
       aiPlatform: genResume && aiEl.checked,
+      checkResume: genResume && ckEl.checked,
       ...(manualCompany && manualRole ? { companyName: manualCompany, roleName: manualRole } : {}),
     });
     if (!res.ok) {
@@ -3884,6 +3905,7 @@
       genResume,
       genCoverLetter,
       aiPlatform: genResume && aiEl.checked,
+      checkResume: genResume && ckEl.checked,
       ...(manualCompany && manualRole ? { companyName: manualCompany, roleName: manualRole } : {}),
     });
     regenBtn.disabled = false;

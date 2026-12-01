@@ -7,6 +7,7 @@ import fs from "node:fs/promises";
 import { z } from "zod";
 import { dataDir, ensureDirs, outputRoot, projectRoot } from "./paths.js";
 import { isSafeArtifactBasename } from "./filenameSafe.js";
+import { resumeMarkdownToDocx } from "./resumeDocx.js";
 import { readSettings, writeSettings } from "./appSettings.js";
 import {
   listProfiles,
@@ -222,6 +223,8 @@ const generateBody = z.object({
   ignore_duplicate_check: z.boolean().optional(),
   /** AI training / expert platform résumé (uses the "ai-platform" résumé prompt for this run only). */
   ai_platform: z.boolean().optional(),
+  /** Run the read-only résumé check after the résumé (report saved as resume_review.txt). */
+  check_resume: z.boolean().optional(),
   /** On duplicate, suffix the role with -1/-2/… instead of failing. */
   suffix_on_duplicate: z.boolean().optional(),
   /**
@@ -789,6 +792,26 @@ app.get<{ id: string; name: string }>(
       if (rel.startsWith("..")) {
         return res.status(403).json({ error: "Invalid path" });
       }
+      if (name.toLowerCase().endsWith(".docx")) {
+        // Runs made before Word output existed: build the .docx now from the run's
+        // stored résumé Markdown, and keep it in the folder for next time.
+        try {
+          await fs.access(filePath);
+        } catch {
+          const result = JSON.parse(await fs.readFile(path.join(root, "result.json"), "utf8")) as {
+            resume_markdown?: string;
+            theme?: string;
+          };
+          if (!result.resume_markdown?.trim()) return res.status(404).json({ error: "No résumé in this run" });
+          const author = result.resume_markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || "";
+          await fs.writeFile(filePath, resumeMarkdownToDocx(result.resume_markdown, result.theme || "standard", author));
+        }
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+        res.setHeader("Content-Disposition", `attachment; filename="${name.replace(/"/g, "")}"`);
+        return res.sendFile(filePath, (err) => {
+          if (err && !res.headersSent) res.status(404).json({ error: "File not found" });
+        });
+      }
       await fs.access(filePath);
       if (name.endsWith(".pdf")) res.setHeader("Content-Type", "application/pdf");
       else if (name.endsWith(".json")) res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -973,6 +996,8 @@ const rerunBody = z
     gen_fit_answer: z.boolean().optional(),
     /** AI training / expert platform résumé (the extension's Generate filling a Q&A slot). */
     ai_platform: z.boolean().optional(),
+    /** Run the read-only résumé check after the résumé (report saved as resume_review.txt). */
+    check_resume: z.boolean().optional(),
     /**
      * Optional per-run reasoning effort for this generation. Omitted falls back
      * to ENPPLY_REASONING_EFFORT, then "medium". Only reasoning models (gpt-5 /
@@ -1119,6 +1144,7 @@ app.post<{ id: string }>("/api/applications/:id/rerun", requireAuth, async (req,
           // Asked for explicitly (the extension filling a Q&A slot), else kept from the run
           // being regenerated: an AI-platform résumé stays one on Regenerate.
           ai_platform: body.ai_platform ?? prior?.generation_options?.ai_platform === true,
+          check_resume: body.check_resume === true,
           run_uuid: entry.run_uuid,
           onStage: async (stage) => {
             if (cancelledRuns.has(entry.id)) {
@@ -2056,6 +2082,7 @@ app.post("/api/applications/generate", requireAuth, async (req, res) => {
           gen_fit_answer: body.gen_fit_answer,
           ignore_duplicate_check: body.ignore_duplicate_check,
           ai_platform: body.ai_platform === true,
+          check_resume: body.check_resume === true,
           suffix_on_duplicate: body.suffix_on_duplicate,
           ...(extractionOverride ? { extractionOverride } : {}),
           run_uuid: runUuid,
@@ -2136,6 +2163,7 @@ function emptyBatchArtifactStatus(): Record<ArtifactKey, ArtifactStatus> {
     answers_md: "skipped",
     metadata_json: "skipped",
     job_description_txt: "skipped",
+    resume_review_txt: "skipped",
   };
 }
 
@@ -2174,6 +2202,8 @@ const generateBatchBody = z.object({
   suffix_on_duplicate: z.boolean().optional(),
   /** AI training / expert platform résumé (uses the "ai-platform" résumé prompt for this run only). */
   ai_platform: z.boolean().optional(),
+  /** Run the read-only résumé check after the résumé (report saved as resume_review.txt). */
+  check_resume: z.boolean().optional(),
   /** Post the finished documents to the configured Telegram channel. Opt-in per run. */
   send_to_telegram: z.boolean().optional(),
 });
@@ -2313,6 +2343,7 @@ app.post("/api/applications/generate-batch", requireAuth, async (req, res) => {
             gen_fit_answer: body.gen_fit_answer,
             ignore_duplicate_check: body.ignore_duplicate_check,
             ai_platform: body.ai_platform === true,
+            check_resume: body.check_resume === true,
             suffix_on_duplicate: body.suffix_on_duplicate,
             run_uuid: p.runUuid,
             // One folder for the batch, and per-profile names for the files that

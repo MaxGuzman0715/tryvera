@@ -396,11 +396,26 @@ export async function autoDownloadArtifacts(input: AutoDownloadInput): Promise<A
     // an internal run record and is deliberately NOT saved — it is machine state, and in a
     // batch folder it multiplies by the number of profiles.
     pushIfCompleted("resume_pdf");
+    // Editable Word copy of the résumé (the server builds it on request for older runs).
+    if (input.artifactStatus.resume_pdf === "completed" && input.artifacts.resume_pdf) {
+      targets.push(input.artifacts.resume_pdf.replace(/\.pdf$/i, "") + ".docx");
+    }
     pushIfCompleted("cover_letter_pdf");
     pushIfCompleted("job_description_txt");
+    pushIfCompleted("resume_review_txt");
 
     const written: string[] = [];
     for (const filename of targets) {
+      // The Word copy is a convenience: never let it stop the PDF/JD from saving.
+      if (filename.toLowerCase().endsWith(".docx")) {
+        try {
+          await writeBlob(dir, filename, await fetchArtifact(input.appId, filename));
+          written.push(filename);
+        } catch {
+          /* skip the .docx */
+        }
+        continue;
+      }
       const blob = await fetchArtifact(input.appId, filename);
       await writeBlob(dir, filename, blob);
       written.push(filename);

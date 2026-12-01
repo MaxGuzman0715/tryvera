@@ -15,5 +15,5 @@ export function isSafeArtifactBasename(name: string): boolean {
   if (name.includes("/") || name.includes("\\")) return false;
   if (name.includes("..")) return false;
   if (name !== name.trim()) return false;
-  return /\.(pdf|json|md|txt)$/i.test(name);
+  return /\.(pdf|json|md|txt|docx)$/i.test(name);
 }

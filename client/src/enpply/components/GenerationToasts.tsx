@@ -165,6 +165,8 @@ export default function GenerationToasts() {
       queued: "Queued",
       extracting_keywords: "Extracting keywords",
       generating_resume: "Generating resume",
+      checking_resume: "Checking resume",
+      fixing_resume: "Fixing resume",
       generating_cover_letter: "Generating cover letter",
       generating_answers: "Generating answers",
       completed: "Completed",

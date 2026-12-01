@@ -25,6 +25,26 @@ import { readProfile } from "./profileStore.js";
 import { listApplications } from "./logStore.js";
 import { placeholderCoverLetterMarkdown, placeholderExtraction } from "./llmPlaceholders.js";
 import { renderTemplatedPdf } from "./templatePdf.js";
+import { resumeMarkdownToDocx, docxNameForPdf } from "./resumeDocx.js";
+import {
+  RESUME_CHECK_PROMPT,
+  buildResumeCheckInput,
+  normalizeResumeCheck,
+  mergeResumeChecks,
+  formatResumeCheck,
+  extractTailored,
+  applyTailored,
+  buildRepairUser,
+  acceptRepair,
+  describeRepair,
+  lostTools,
+  flaggedWords,
+  guardFix,
+  buildRestoreUser,
+  skillsSectionItems,
+  checkerLlm,
+  type ResumeCheck,
+} from "./resumeCheck.js";
 import { stripMarkdownFence, normalizeDashes } from "./markdownToHtml.js";
 import { projectRoot } from "./paths.js";
 import { assignToolsPerJob, describeConflicts, findToolConflicts } from "./anchorGuard.js";
@@ -34,6 +54,7 @@ import {
   compactLlmErrorForLog,
   formatLlmFailureReason,
   isTransientLlmError,
+  isConnectionDrop,
   llmErrorStatus,
   logLlmApiErrorDetails,
   logLlmKeyPresence,
@@ -138,6 +159,7 @@ function artifactErrorLabel(key: string): string {
     answers_md: "answers.md",
     metadata_json: "metadata.json",
     job_description_txt: "job_description.txt",
+    resume_review_txt: "Résumé check",
   };
   return labels[key as ArtifactKey] ?? key;
 }
@@ -289,7 +311,7 @@ async function chatJson<T>(
     } catch (e) {
       lastErr = e;
       if (attempt < MAX_RETRIES && isTransientLlmError(e)) {
-        const waitMs = 700 * 2 ** attempt; // 700ms, 1400ms
+        const waitMs = isConnectionDrop(e) ? 5000 : 700 * 2 ** attempt; // 700ms, 1400ms; 5s after a network drop
         console.warn(`[enpply] LLM ${step} [json] transient ${llmErrorStatus(e) ?? "?"} — retry ${attempt + 1}/${MAX_RETRIES} in ${waitMs}ms`);
         await new Promise((r) => setTimeout(r, waitMs));
         continue;
@@ -344,7 +366,7 @@ async function chatText(
     } catch (e) {
       lastErr = e;
       if (attempt < MAX_RETRIES && isTransientLlmError(e)) {
-        const waitMs = 700 * 2 ** attempt; // 700ms, 1400ms
+        const waitMs = isConnectionDrop(e) ? 5000 : 700 * 2 ** attempt; // 700ms, 1400ms; 5s after a network drop
         console.warn(`[enpply] LLM ${step} [text] transient ${llmErrorStatus(e) ?? "?"} — retry ${attempt + 1}/${MAX_RETRIES} in ${waitMs}ms`);
         await new Promise((r) => setTimeout(r, waitMs));
         continue;
@@ -1085,7 +1107,39 @@ function emptyArtifactStatus(): Record<ArtifactKey, ArtifactStatus> {
     answers_md: "failed",
     metadata_json: "failed",
     job_description_txt: "failed",
+    resume_review_txt: "skipped",
   };
+}
+
+/**
+ * Tells the job-reading step which real employer variation A is written onto. Without it that
+ * step cannot tell the hiring company's business from engineering work, and the target's field
+ * (clinical, casino, ledgers) leaked into the direct employer. Input only: one sentence from the
+ * profile's own first line for that employer.
+ */
+function anchorEmployerBlock(profile: Profile, wantResume: boolean): string {
+  if (!wantResume) return "";
+  const direct = profile.experience.slice(0, 2).find((e) => !e.consulting);
+  if (!direct?.company?.trim()) return "";
+  let first = "";
+  const b = direct.bullets as unknown;
+  if (Array.isArray(b)) first = String(b[0] ?? "");
+  else if (typeof b === "string") {
+    try {
+      const arr = JSON.parse(b);
+      first = Array.isArray(arr) ? String(arr[0] ?? "") : b;
+    } catch {
+      first = b;
+    }
+  }
+  first = first.replace(/\s+/g, " ").trim().slice(0, 400);
+  return (
+    `
+
+Variation A will be written onto the candidate's current employer: ${direct.company.trim()}` +
+    (first ? ` (${first})` : "") +
+    `. Anything that names a business this employer is not in belongs in variation B only.`
+  );
 }
 
 /**
@@ -1267,6 +1321,8 @@ export async function runGeneration(params: {
    * profile, cover letter, answers) is unchanged, and a run without it is exactly as before.
    */
   ai_platform?: boolean;
+  /** After the résumé, run the read-only résumé check and save its report beside it. */
+  check_resume?: boolean;
   /**
    * On a duplicate (same normalized company+role+profile), DON'T throw — instead
    * append "-1" (then -2, …) to the role name until it's unique, so a new,
@@ -1463,7 +1519,8 @@ export async function runGeneration(params: {
       ? `${jobRefBlock(job_link, recruiter_name)}\n\nJob description:\n${job_description}\n\nApply form (optional):\n${apply_form ?? "(none)"}\n\nCandidate profile JSON:\n${profileJson}`
       : `${jobRefBlock(job_link, recruiter_name)}\n\nJob description:\n${job_description}\n\nApply form (optional):\n${apply_form ?? "(none)"}`) +
     domainBlock +
-    industriesBlock;
+    industriesBlock +
+    anchorEmployerBlock(profile, wantResume);
 
   let llmFallbackUsed = false;
 
@@ -1476,7 +1533,13 @@ export async function runGeneration(params: {
   // + answers don't need the heavy extraction. An explicit `extractionStepKey`
   // (e.g. the Q&A-slot path) still wins. Both fall back to the global default.
   const extractionStepKey = params.extractionStepKey ?? (wantResume ? "extraction" : "extractionLite");
-  const extractionLlm = withEffort(resolveStepModel(extractionStepKey, tierSettings, llmTiers));
+  // Variation A (the direct employer's direction) only stays out of the hiring company's business
+  // when this step reasons at medium: at low it dropped that rule in every measured run. A per-run
+  // effort still wins; a cheap no-résumé run keeps the env default.
+  const extractionLlm: LlmRuntimeConfig = (() => {
+    const c = withEffort(resolveStepModel(extractionStepKey, tierSettings, llmTiers));
+    return wantResume && !params.reasoningEffort ? { ...c, reasoningEffort: "medium" } : c;
+  })();
   if (params.extractionOverride) {
     // Manual company/role (log-only): skip the LLM entirely. Build a minimal
     // extraction so the folder name, duplicate check, log entry, and result.json
@@ -1811,8 +1874,12 @@ export async function runGeneration(params: {
   const artifact_errors: Partial<Record<ArtifactKey, string>> = {};
   artifact_status.metadata_json = "completed";
   artifact_status.job_description_txt = "completed";
+  if (!artifact_status.resume_review_txt) artifact_status.resume_review_txt = "skipped";
 
   let resumeMd = "";
+  const resumeReviewFilename = owned("resume_review.txt");
+  let resumeCheck: ResumeCheck | null = null;
+  let resumeFixed = false;
   let tailoringDetail: TailoringDetail | undefined;
   let extractedAnswers = extraction.answers;
   /** The exact input sent to the generation model (for llm_input.json); null if generation didn't run. */
@@ -1907,6 +1974,151 @@ ${JSON.stringify(resumeTailoringMeta, null, 2)}`;
         `${profile.basic.fullName.trim() || profile.id} — Resume`,
       );
       artifact_status.resume_pdf = "completed";
+      // Editable Word copy beside the PDF, from the same Markdown. Never fails the run.
+      try {
+        await fs.writeFile(
+          path.join(outputFolderAbs, docxNameForPdf(resumePdfFilename)),
+          resumeMarkdownToDocx(resumeMd, theme, profile.basic.fullName.trim() || profile.id),
+        );
+      } catch (e) {
+        console.warn("[enpply] resume .docx not written:", e instanceof Error ? e.message : e);
+      }
+      // Read-only résumé check (opt-in). Never changes the résumé and never fails the run.
+      if (params.check_resume === true) {
+        try {
+          await params.onStage?.("checking_resume");
+          const checkLlm = checkerLlm(withEffort(resolveStepModel("resume", tierSettings, llmTiers)));
+          const runCheck = async (label: string, md: string) =>
+            mergeResumeChecks(
+              [
+                normalizeResumeCheck(
+                  await chatJson<unknown>(
+                    label,
+                    RESUME_CHECK_PROMPT,
+                    buildResumeCheckInput({
+                      companyName: extraction.company_name,
+                      roleName: extraction.role_name,
+                      jobDescription: job_description,
+                      profile,
+                      resumeMarkdown: md,
+                    }),
+                    checkLlm,
+                    verbose
+                  )
+                ),
+              ],
+              md
+            );
+          resumeCheck = await runCheck("resume-check-1", resumeMd);
+          const header = {
+            company: extraction.company_name,
+            role: extraction.role_name,
+            profile: profile.basic.fullName.trim() || profile.id,
+          };
+          let report = formatResumeCheck(resumeCheck, header);
+
+          // Fix pass: the same résumé writer, same rules, same input, plus the problem list.
+          if (resumeCheck.issues.length && genLlmInput) {
+            const gen = genLlmInput;
+            const directCompanies = profile.experience.slice(0, 2).map((e) => e.company);
+            const original = extractTailored(resumeMd, directCompanies);
+            // Job tools plus every item the résumé's own Skills section names (the tool list can
+            // spell things differently, e.g. "SQL Server Analysis Services" for SSAS).
+            const guardTerms = [...jdToolList, ...skillsSectionItems(resumeMd)];
+            try {
+              await params.onStage?.("fixing_resume");
+              const raw = await chatJson<unknown>(
+                "resume-fix",
+                gen.system_prompt,
+                buildRepairUser(gen.user, original, resumeCheck.issues),
+                gen.model,
+                verbose
+              );
+              let after = acceptRepair(original, raw);
+              if (!after) throw new Error("fix pass returned an incomplete résumé; original kept");
+              // Coverage guard (code, not the model): job tools the fix dropped go back in.
+              const dropped = lostTools(guardTerms, original, after);
+              if (dropped.length) {
+                try {
+                  const raw2 = await chatJson<unknown>(
+                    "resume-fix-restore",
+                    gen.system_prompt,
+                    buildRestoreUser(gen.user, after, dropped),
+                    // medium: at low the writer ignored "put these back" (measured: SSAS/MDX/DAX stayed lost)
+                    { ...gen.model, reasoningEffort: "medium" },
+                    verbose
+                  );
+                  const restored = acceptRepair(after, raw2);
+                  if (restored && lostTools(guardTerms, original, restored).length < dropped.length) after = restored;
+                } catch {
+                  /* keep the fix */
+                }
+              }
+              // Code guards instead of a second AI check (a re-check was measured flagging the
+              // app's deliberate figures and missing the fix's own slips): no invented figures,
+              // and no flagged word back in the direct employer.
+              const direct = profile.experience.slice(0, 2).find((e) => !e.consulting);
+              const banned = direct
+                ? flaggedWords(resumeCheck.issues, direct.company, job_description, JSON.stringify(direct))
+                : [];
+              const guard = guardFix(original, after, resumeCheck.issues, direct?.company ?? "", banned);
+              after = guard.guarded;
+              const stillLost = lostTools(guardTerms, original, after);
+              if (stillLost.length) console.warn("[enpply] resume fix: job tools no longer in bullets:", stillLost.join(", "));
+              const fixedMd = applyTailored(resumeMd, after)
+                .replace(/(\d)\s*—\s*(\d)/g, "$1-$2")
+                .replace(/\s*—\s*/g, ", ");
+              await writePdfFromTemplateOrFallback(
+                "resume",
+                fixedMd,
+                theme,
+                path.join(outputFolderAbs, resumePdfFilename),
+                verbose,
+                `${profile.basic.fullName.trim() || profile.id} — Resume`,
+              );
+              await fs.writeFile(
+                path.join(outputFolderAbs, docxNameForPdf(resumePdfFilename)),
+                resumeMarkdownToDocx(fixedMd, theme, profile.basic.fullName.trim() || profile.id),
+              );
+              resumeMd = fixedMd;
+              resumeFixed = true;
+              const guardNote = guard.reverted.length
+                ? `
+
+==== FIX LINES REJECTED BY THE CODE GUARD (previous text kept) ====
+
+${guard.reverted.join("\r\n\r\n")}`
+                : "";
+              const lostNote = stillLost.length
+                ? `
+
+==== JOB KEYWORDS NO LONGER IN ANY BULLET (still in Skills) ====
+${stillLost.join(", ")}`
+                : "";
+              report = `THE RÉSUMÉ WAS FIXED AUTOMATICALLY (same rules it was written under). The PDF and Word file are the fixed version.
+
+==== WHAT WAS CHANGED ====${describeRepair(original, after)}${guardNote}${lostNote}
+
+==== WHAT THE CHECK FOUND ====
+
+${report}`;
+            } catch (e) {
+              console.warn("[enpply] resume fix pass failed:", e instanceof Error ? e.message : e);
+              report = `Automatic fix did not run (${e instanceof Error ? e.message : e}). Fix these by hand:
+
+
+
+${report}`;
+            }
+          }
+          await fs.writeFile(path.join(outputFolderAbs, resumeReviewFilename), report, "utf8");
+          artifact_status.resume_review_txt = "completed";
+        } catch (e) {
+          artifact_status.resume_review_txt = "failed";
+          artifact_errors.resume_review_txt = e instanceof Error ? e.message : String(e);
+          console.warn("[enpply] resume check failed:", artifact_errors.resume_review_txt);
+        }
+      }
       // The file exists, so the artifact is "completed" — but if the themed render failed
       // the reader gets an unstyled document. Surface that instead of calling it a clean win.
       if (resumeEngine === "pdfkit-fallback") {
@@ -2059,6 +2271,7 @@ ${JSON.stringify(resumeTailoringMeta, null, 2)}`;
     answers_md: answersMdFilename,
     metadata_json: metadataJsonFilename,
     job_description_txt: "job_description.txt",
+    resume_review_txt: resumeReviewFilename,
   };
 
   // In rerun mode we preserve prior status for unchecked items, so "wanted=false
@@ -2108,6 +2321,16 @@ ${JSON.stringify(resumeTailoringMeta, null, 2)}`;
     theme,
     job_description,
     ...(resumeMd.trim() ? { resume_markdown: resumeMd } : {}),
+    ...(resumeCheck
+      ? {
+          resume_check: {
+            issues: resumeCheck.issues.length,
+            high: resumeCheck.issues.filter((i) => i.severity === "high").length,
+            fit: resumeCheck.fit,
+            fixed: resumeFixed,
+          },
+        }
+      : {}),
     // Batch runs read this back to tell the next candidate which industries are spent.
     ...(extraction.industries.length ? { client_industries: [...extraction.industries] } : {}),
     ...(industryRanking.length ? { industry_pool: [...industryRanking] } : {}),
