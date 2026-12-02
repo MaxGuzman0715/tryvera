@@ -1,0 +1,94 @@
+{
+  "id": "carolina_cartagena_ai",
+  "note": "Carolina's AI-platform project store: same companies as carolina_cartagena; the Liberty Mutual anchor adds the review and verification function; older companies carry the twin's verbatim bullets.",
+  "projects": [
+    {
+      "company": "Liberty Mutual",
+      "role": "Senior Software Engineer",
+      "dateRange": "Jun 2025 - Present",
+      "flagshipProject": "Liberty Mutual personal insurance platform: policy servicing, claims intake, RightTrack telematics and the document store, built serverless-first on AWS",
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "Liberty Mutual is one of the largest property and casualty insurers in the United States, insuring millions of drivers and homeowners alongside its commercial lines. Its engineering follows a publicly described serverless-first standard: new software is built as functions and managed AWS services first (Lambda, Step Functions, API Gateway, DynamoDB, EventBridge, defined with AWS CDK), with containers as the fallback. A customer gets a quote online or through an agent, buys an auto or home policy, then manages it in the Liberty Mutual Mobile app: digital ID cards, payments, policy changes. When something happens they file a claim from the app with photos, and the claim moves from first notice of loss to an adjuster. Drivers can also enroll in RightTrack, which scores trips recorded by the phone (hard braking, acceleration, night driving, mileage) and applies the score to the policy at renewal. Behind those journeys sit quoting and rating, policy servicing, billing, claims intake and handling, a document store for policy and claims documents, and the data and AI services that price risk, flag suspicious claims and help customers and employees find answers in policy documents. The hard parts are rules that differ state by state, customer personal data that must stay protected, and journeys that must keep working when one downstream system is slow. It touches the front end (web and mobile customer journeys, internal tools for agents and adjusters), the back end (serverless APIs, workflows and event-driven integration), data and AI (telematics scoring, analytics, ML models and generative assistants over documents), and infrastructure and security (infrastructure as code, CI/CD, identity and audit). Around those systems sits a review and correctness function: code written by other engineers is reviewed against written standards for correctness, error handling, security and test coverage before it is merged; contract, integration and edge-case tests define what correct behavior is, so a change is judged against a known-good expectation; scores and model outputs (RightTrack driving scores, risk and claims models) are checked against independently recomputed results before they reach a policy; and answers from generative assistants over policy and claims documents are checked against the source document for accuracy.",
+      "notes": "Publicly documented: serverless-first policy and Lambda/Step Functions/CDK use (AWS case studies, InformationWeek 'How Liberty Mutual's Cloud Journey Led to Going Serverless', AWS Architecture Blog on Liberty IT and CDK); RightTrack inside the Liberty Mutual Mobile app scoring braking, acceleration, night driving and mileage, applied at renewal (libertymutual.com/righttrack); a document management solution on AWS (AWS Database Blog). PLAUSIBLE-BUT-UNSOURCED: the AI clause (risk pricing models, suspicious-claim flagging, document assistants) is kept as ideas, no named internal tools. Carolina's own team and system are NOT known: confirm before live submissions. No invented internal product names, because Liberty Mutual is a searchable giant. AI-TWIN ADDITION (2026-12-01): the review and correctness clause is PLAUSIBLE-BUT-UNSOURCED, written in the shape of rajeev_kumar_ai's Shopify review clause; it describes normal engineering practice, no named internal tools.",
+      "stackExclusions": [
+        "Azure",
+        "Azure DevOps",
+        "Azure Functions",
+        "Google Cloud",
+        "GCP",
+        "BigQuery",
+        "Cloud Run"
+      ]
+    },
+    {
+      "company": "EPAM Systems",
+      "role": "Senior Software Engineer",
+      "dateRange": "Jul 2023 - May 2025",
+      "consulting": true,
+      "flagshipProject": null,
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "Consulting / client-services company - project summaries are NOT stored here. At generation the code reads shared.json and hands the JD-matched engagements to this company. Do not add a fixed flagship project or bullets."
+    },
+    {
+      "company": "Snorkel AI",
+      "role": "AI Training Contributor, Software Engineering & Finance (Contract)",
+      "dateRange": "2025 - Present",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Evaluate model-written code and technical answers in Python, Java and SQL for correctness, instruction following, edge cases and error handling, reproducing each claimed fix and writing an evidence-based rationale for every rating.",
+        "Author coding tasks with a problem statement, a verified reference solution and deterministic tests, calibrated so plausible but incorrect solutions fail.",
+        "Write and grade expert finance prompts on credit risk, expected credit loss, loan amortization, portfolio and valuation questions, checking every model answer against an independently computed result in Python or Excel.",
+        "Rank paired model responses against project guidelines and explain each preference, flagging wrong formulas, unit errors, misread regulations and unsupported assumptions.",
+        "Review multi-step coding-agent trajectories (diffs, tool calls, terminal output and test runs) and document the step where a solution passed the visible tests but missed the stated requirement.",
+        "Apply detailed rubrics and guideline updates consistently, and report ambiguous task instructions back to the project team."
+      ]
+    },
+    {
+      "company": "BBVA",
+      "role": "Financial Risk Analyst",
+      "dateRange": "Jul 2019 - Apr 2023",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed and validated credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions, limitations and performance for independent model validation.",
+        "Recomputed IFRS 9 expected credit loss figures independently in Python to verify production model outputs, tracing every discrepancy to its source data or assumption before month-end sign-off.",
+        "Reviewed model documentation and back-testing results against internal validation standards, writing findings on where a model's stated behavior and its observed performance disagreed.",
+        "Ran adverse and baseline stress-testing scenarios and reconciled projected losses and capital impact with finance and model owners before supervisory submission.",
+        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two."
+      ]
+    },
+    {
+      "company": "Fintonic",
+      "role": "Software Engineer",
+      "dateRange": "Sep 2015 - Jun 2019",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
+        "Developed transaction categorization services combining rules with machine-learning models in Python, and measured categorization accuracy against hand-checked transaction samples before each model release.",
+        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
+        "Wrote unit and integration tests for bank-connector edge cases (expired credentials, duplicated transactions, currency and date formats) and reviewed peers' pull requests against the team's checklist."
+      ]
+    },
+    {
+      "company": "Accenture",
+      "role": "Software Engineer",
+      "dateRange": "Jul 2012 - Aug 2015",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed Java EE and Spring applications for banking clients' online banking and back-office systems, from requirements through testing and production release.",
+        "Built SOAP and REST integration services between core banking platforms and customer-facing channels, handling message mapping, validation and error handling.",
+        "Wrote Oracle PL/SQL procedures for account, payment and reporting modules, and verified migrated data against the source systems during upgrades.",
+        "Automated regression testing with JUnit and Selenium in Jenkins pipelines, and reproduced and classified production defects by severity with client operations teams.",
+        "Wrote technical designs and test scripts, and supported user acceptance testing with client business analysts before each release."
+      ]
+    }
+  ]
+}

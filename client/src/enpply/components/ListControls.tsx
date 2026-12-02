@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
-import { IconCalendar, IconInbox } from "../../ui/icons";
+import { IconCalendar, IconChart, IconInbox } from "../../ui/icons";
 import { addDays, isoDay, parseDay, startOfWeek } from "../scheduleLogic";
 import { useInterviewCounts } from "../useInterviewCounts";
 
@@ -23,6 +23,10 @@ export function PageSwitch() {
       <NavLink to="/interviews" className={({ isActive }) => (isActive ? "active" : "")}>
         <IconInbox />
         <span><b>Inbox{attention > 0 && <i className="sc-switch-n soft">{attention} to look at</i>}</b><small>Emails the schedule can’t show you, and every hiring email</small></span>
+      </NavLink>
+      <NavLink to="/progress" className={({ isActive }) => (isActive ? "active" : "")}>
+        <IconChart />
+        <span><b>Progress</b><small>How far résumés get: interviews, rounds, offers</small></span>
       </NavLink>
     </nav>
   );

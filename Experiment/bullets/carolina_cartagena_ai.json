@@ -1,0 +1,127 @@
+{
+  "id": "carolina_cartagena_ai",
+  "basic": {
+    "fullName": "Carolina Cartagena",
+    "title": "Senior Software Engineer",
+    "email": "ccartagenac7@gmail.com",
+    "phone": "+1 (346) 612-5122",
+    "location": "The Woodlands, TX, United States",
+    "linkedin": "https://www.linkedin.com/in/carolina-cartagena-11938626b/",
+    "summary": "Senior software engineer and AI training contributor on Snorkel AI, evaluating model-written code and finance answers against task guidelines and writing an evidence-based rationale for every rating. Authors coding and finance tasks with verified reference solutions, deterministic tests and grading criteria calibrated so plausible but wrong answers fail, and checks financial reasoning against independently computed results. Brings more than ten years of Java, Python, TypeScript and SQL engineering at Liberty Mutual, EPAM Systems, Fintonic and Accenture, and four years of credit risk modeling and validation at BBVA. Holds a Bachelor's in Computer Science (Informatics Engineering) and a Master's in Finance from Universidad Carlos III de Madrid, and works in English and Spanish."
+  },
+  "experience": [
+    {
+      "company": "Liberty Mutual",
+      "location": "United States | Remote",
+      "title": "Senior Software Engineer",
+      "startDate": "Jun 2025",
+      "endDate": "Present",
+      "bullets": [
+        "Built serverless policy-servicing and claims-intake services in TypeScript and Python on AWS Lambda, Step Functions, API Gateway and DynamoDB for personal auto and home customers, following Liberty Mutual's serverless-first standard.",
+        "Built event services that ingest RightTrack trip data from the mobile app (hard braking, acceleration, nighttime driving, mileage) and verified the resulting driving scores against independently recomputed values before they reached a policy at renewal.",
+        "Reviewed teammates' code against the team's written standards for correctness, error handling, security and test coverage, recording the specific line and reason behind every requested change.",
+        "Wrote the contract, integration and edge-case tests that define correct behavior for each service (duplicate events, out-of-order messages, partial failures), so a change was judged against a known-good expectation before release.",
+        "Checked answers from generative assistants over policy and claims documents against the source document, recording where an answer was unsupported, incomplete or wrong.",
+        "Instrumented services with CloudWatch, AWS X-Ray and structured logging, and traced production incidents to root cause, documenting each fix and the test that now prevents it.",
+        "Wrote design documents and runbooks for new services, and mentored engineers on serverless design, testing and code review."
+      ],
+      "notes": "AI-platform twin. Same company, title and dates as the base profile. Review/verification bullets are INFERRED from the anchor's review clause (not confirmed by Carolina) - confirm before submissions."
+    },
+    {
+      "company": "EPAM Systems",
+      "location": "United States | Remote",
+      "title": "Senior Software Engineer",
+      "startDate": "Jul 2023",
+      "endDate": "May 2025",
+      "consulting": true,
+      "bullets": []
+    },
+    {
+      "company": "Snorkel AI",
+      "location": "Remote",
+      "title": "AI Training Contributor, Software Engineering & Finance (Contract)",
+      "startDate": "2025",
+      "endDate": "Present",
+      "bullets": [
+        "Evaluate model-written code and technical answers in Python, Java and SQL for correctness, instruction following, edge cases and error handling, reproducing each claimed fix and writing an evidence-based rationale for every rating.",
+        "Author coding tasks with a problem statement, a verified reference solution and deterministic tests, calibrated so plausible but incorrect solutions fail.",
+        "Write and grade expert finance prompts on credit risk, expected credit loss, loan amortization, portfolio and valuation questions, checking every model answer against an independently computed result in Python or Excel.",
+        "Rank paired model responses against project guidelines and explain each preference, flagging wrong formulas, unit errors, misread regulations and unsupported assumptions.",
+        "Review multi-step coding-agent trajectories (diffs, tool calls, terminal output and test runs) and document the step where a solution passed the visible tests but missed the stated requirement.",
+        "Apply detailed rubrics and guideline updates consistently, and report ambiguous task instructions back to the project team."
+      ],
+      "notes": "Real contract AI-training work (user, 2026-12-01): Snorkel AI, 2025 - Present, coding evaluation and finance expert tasks. AI-platform resumes ONLY - never add to carolina_cartagena. Kept at index 2 (like hansal_maniar_ai) so Liberty Mutual / EPAM stay the two tailored roles; AI-platform renders sort by end date, so it prints right under Liberty Mutual. Prints VERBATIM. Start month not given - confirm."
+    },
+    {
+      "company": "BBVA",
+      "location": "Madrid, Spain",
+      "title": "Financial Risk Analyst",
+      "startDate": "Jul 2019",
+      "endDate": "Apr 2023",
+      "bullets": [
+        "Developed and validated credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions, limitations and performance for independent model validation.",
+        "Recomputed IFRS 9 expected credit loss figures independently in Python to verify production model outputs, tracing every discrepancy to its source data or assumption before month-end sign-off.",
+        "Reviewed model documentation and back-testing results against internal validation standards, writing findings on where a model's stated behavior and its observed performance disagreed.",
+        "Ran adverse and baseline stress-testing scenarios and reconciled projected losses and capital impact with finance and model owners before supervisory submission.",
+        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two."
+      ]
+    },
+    {
+      "company": "Fintonic",
+      "location": "Madrid, Spain",
+      "title": "Software Engineer",
+      "startDate": "Sep 2015",
+      "endDate": "Jun 2019",
+      "bullets": [
+        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
+        "Developed transaction categorization services combining rules with machine-learning models in Python, and measured categorization accuracy against hand-checked transaction samples before each model release.",
+        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
+        "Wrote unit and integration tests for bank-connector edge cases (expired credentials, duplicated transactions, currency and date formats) and reviewed peers' pull requests against the team's checklist."
+      ]
+    },
+    {
+      "company": "Accenture",
+      "location": "Madrid, Spain",
+      "title": "Software Engineer",
+      "startDate": "Jul 2012",
+      "endDate": "Aug 2015",
+      "bullets": [
+        "Developed Java EE and Spring applications for banking clients' online banking and back-office systems, from requirements through testing and production release.",
+        "Built SOAP and REST integration services between core banking platforms and customer-facing channels, handling message mapping, validation and error handling.",
+        "Wrote Oracle PL/SQL procedures for account, payment and reporting modules, and verified migrated data against the source systems during upgrades.",
+        "Automated regression testing with JUnit and Selenium in Jenkins pipelines, and reproduced and classified production defects by severity with client operations teams.",
+        "Wrote technical designs and test scripts, and supported user acceptance testing with client business analysts before each release."
+      ]
+    }
+  ],
+  "skills": [
+    "AI Evaluation & Training: LLM output evaluation and rating, response ranking, pairwise comparison, human preference data, guideline and rubric adherence, written rationales, fact-checking and accuracy review against source documents, failure classification, reference solutions, test-case and edge-case design, model validation and back-testing, quality assurance sampling, RLHF, red-teaming",
+    "Finance & Risk: credit risk modeling (PD, LGD, EAD), IFRS 9 expected credit loss, stress testing, Basel capital, model validation, portfolio monitoring, delinquency and migration analysis, financial statement analysis, corporate finance, valuation, financial modeling in Excel and Python",
+    "Insurance & Banking: property and casualty insurance, policy servicing, quoting and rating, claims intake (FNOL), usage-based insurance and telematics, core banking, payments, account aggregation, open banking (PSD2), credit scoring",
+    "Languages: Python, Java, TypeScript, JavaScript, SQL, Kotlin, Bash, SAS",
+    "Frameworks & Backend: Spring Boot, Node.js, FastAPI, Flask, React, REST, GraphQL, SOAP, microservices, event-driven architecture",
+    "Cloud & Data: AWS (Lambda, Step Functions, API Gateway, DynamoDB, S3, EventBridge, CDK), PostgreSQL, Oracle, MySQL, Kafka, RabbitMQ, Spark, Airflow, ETL pipelines",
+    "AI & Machine Learning: scikit-learn, XGBoost, pandas, NumPy, classification, credit scoring, anomaly detection, feature engineering, model monitoring, LLMs, RAG, prompt engineering, OpenAI API, Amazon Bedrock",
+    "Testing & Verification: pytest, JUnit, Mockito, Jest, Selenium, Postman, contract testing (Pact), unit and integration testing, regression testing, code review against written standards, root-cause analysis, defect reproduction and classification, TDD",
+    "Documentation & Practices: technical design documents, runbooks, model documentation, specification writing, code review, Git/GitHub, CI/CD, Agile/Scrum, remote and independent work",
+    "Spoken Languages: English (Professional), Spanish (Fluent)"
+  ],
+  "education": [
+    {
+      "school": "Universidad Carlos III de Madrid (UC3M), Spain",
+      "degree": "Master's",
+      "field": "Finance",
+      "startDate": "",
+      "endDate": ""
+    },
+    {
+      "school": "Universidad Carlos III de Madrid (UC3M), Spain",
+      "degree": "Bachelor's",
+      "field": "Computer Science / Informatics Engineering",
+      "startDate": "",
+      "endDate": ""
+    }
+  ],
+  "note": "AI-training platform variant of carolina_cartagena (built 2026-12-01). SAME companies, titles, dates, locations and university as the base profile - only summary, skills and bullets differ. No AI-training employer was added (none in her real history). Review/verification signal is drawn from real-shaped work: code review and test design (engineering roles), model validation and independent recomputation (BBVA). Spanish level is an assumption from 12 years in Madrid - confirm. SNORKEL (2026-12-01): real Snorkel AI contract work added at index 2. SNORKEL (2026-12-01): real Snorkel AI contract work added at index 2."
+}

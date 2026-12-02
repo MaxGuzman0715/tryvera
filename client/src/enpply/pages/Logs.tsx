@@ -524,17 +524,16 @@ ${s.unconfirmed} auto-matched, not yet confirmed` : "");
     onGlobalFilterChange: setQ,
     onColumnVisibilityChange: setColumnVisibility,
     globalFilterFn: (row, _columnId, filterValue) => {
-      const s = String(filterValue ?? "").toLowerCase().trim();
-      if (!s) return true;
+      // Every word must appear somewhere in the row, in any field: "purpose staff
+      // engineer" finds company "Purpose Unlimited" + role "Staff Software Engineer".
+      // Matching the whole phrase inside one field found nothing for searches like that.
+      const words = String(filterValue ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) return true;
       const r = row.original;
-      return (
-        r.company_name.toLowerCase().includes(s) ||
-        r.role_name.toLowerCase().includes(s) ||
-        String(r.note ?? "").toLowerCase().includes(s) ||
-        String(r.job_link ?? "").toLowerCase().includes(s) ||
-        String(r.recruiter_name ?? "").toLowerCase().includes(s) ||
-        String(r.user_email ?? "").toLowerCase().includes(s)
-      );
+      const hay = [r.company_name, r.role_name, r.note, r.job_link, r.recruiter_name, r.user_email, r.resume_profile]
+        .map((v) => String(v ?? "").toLowerCase())
+        .join("\n");
+      return words.every((w) => hay.includes(w));
     },
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),

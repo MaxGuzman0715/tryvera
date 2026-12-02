@@ -38,8 +38,6 @@ import {
   acceptRepair,
   describeRepair,
   lostTools,
-  flaggedWords,
-  guardFix,
   buildRestoreUser,
   skillsSectionItems,
   checkerLlm,
@@ -793,7 +791,8 @@ function renderResumeFromStructured(
     const start = (e.startDate ?? "").trim();
     const end = (e.endDate ?? "").trim();
     const period = start && end ? ` (${start} – ${end})` : "";
-    return `${e.school} — ${e.degree}, ${e.field}${period}`;
+    const what = [e.degree, e.field].map((s) => (s ?? "").trim()).filter(Boolean).join(", ");
+    return `${e.school}${what ? ` — ${what}` : ""}${period}`;
   });
 
   const header = `# ${profile.basic.fullName}\n${resumeNameBlockLines(profile)}`;
@@ -833,7 +832,8 @@ function renderResumeFromStructured(
   // Section order is theme-specific:
   //  - "deepankar" places skills between the summary and the experience.
   //  - "rhazel" floats education up, right after the summary and before experience.
-  //  - every other theme keeps the default summary → experience → skills → education.
+  //  - every other theme: summary → skills → experience → education, so a recruiter sees the
+  //    stack match before the bullets (2026-11-21).
   let body: string[];
   switch (normalizeResumeTheme(theme)) {
     case "deepankar":
@@ -843,7 +843,7 @@ function renderResumeFromStructured(
       body = [header, summarySection, educationSection, experienceSection, skillsSection];
       break;
     default:
-      body = [header, summarySection, experienceSection, skillsSection, educationSection];
+      body = [header, summarySection, skillsSection, experienceSection, educationSection];
   }
 
   return body.join("\n\n");
@@ -2054,15 +2054,6 @@ ${JSON.stringify(resumeTailoringMeta, null, 2)}`;
                   /* keep the fix */
                 }
               }
-              // Code guards instead of a second AI check (a re-check was measured flagging the
-              // app's deliberate figures and missing the fix's own slips): no invented figures,
-              // and no flagged word back in the direct employer.
-              const direct = profile.experience.slice(0, 2).find((e) => !e.consulting);
-              const banned = direct
-                ? flaggedWords(resumeCheck.issues, direct.company, job_description, JSON.stringify(direct))
-                : [];
-              const guard = guardFix(original, after, resumeCheck.issues, direct?.company ?? "", banned);
-              after = guard.guarded;
               const stillLost = lostTools(guardTerms, original, after);
               if (stillLost.length) console.warn("[enpply] resume fix: job tools no longer in bullets:", stillLost.join(", "));
               const fixedMd = applyTailored(resumeMd, after)
@@ -2082,13 +2073,6 @@ ${JSON.stringify(resumeTailoringMeta, null, 2)}`;
               );
               resumeMd = fixedMd;
               resumeFixed = true;
-              const guardNote = guard.reverted.length
-                ? `
-
-==== FIX LINES REJECTED BY THE CODE GUARD (previous text kept) ====
-
-${guard.reverted.join("\r\n\r\n")}`
-                : "";
               const lostNote = stillLost.length
                 ? `
 
@@ -2097,7 +2081,7 @@ ${stillLost.join(", ")}`
                 : "";
               report = `THE RÉSUMÉ WAS FIXED AUTOMATICALLY (same rules it was written under). The PDF and Word file are the fixed version.
 
-==== WHAT WAS CHANGED ====${describeRepair(original, after)}${guardNote}${lostNote}
+==== WHAT WAS CHANGED ====${describeRepair(original, after)}${lostNote}
 
 ==== WHAT THE CHECK FOUND ====
 

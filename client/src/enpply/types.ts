@@ -529,3 +529,28 @@ export type ScheduleResponse = {
   all_people: SchedulePerson[];
   unplaced: number;
 };
+
+/* ---- Progress page (GET /api/progress; server/src/progressBuild.ts) ---- */
+export type ProgressStage = 0 | 1 | 2 | 3 | 4 | 5;
+export type ProgressOutcome = "offer" | "rejected" | "withdrew" | "no_response" | "closed" | "active";
+export type ProgressProcess = {
+  id: string;
+  person: string;
+  company: string;
+  role: string;
+  start: string;
+  linked: boolean;
+  lag: number | null;
+  stage: ProgressStage;
+  outcome: ProgressOutcome;
+  held_rounds: number;
+};
+export type ProgressPerson = { key: string; label: string; initials: string; hue: number; tracking_since: string; emails_since: string };
+export type ProgressResponse = {
+  today: string;
+  people: ProgressPerson[];
+  resumes: { p: string; d: string; n: number }[];
+  processes: ProgressProcess[];
+  rejections: { p: string; d: string; company: string }[];
+  untracked: { label: string; resumes: number }[];
+};

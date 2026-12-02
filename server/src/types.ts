@@ -23,8 +23,9 @@ export const experienceSchema = z.object({
 export const educationSchema = z
   .object({
     school: z.string().min(1),
-    degree: z.string().min(1),
-    field: z.string().min(1),
+    /** Either may be empty: the résumé then shows just the school (or school — degree). */
+    degree: z.string(),
+    field: z.string(),
     /**
      * Inclusive period the user attended (freeform, e.g. Sep 2018 – Jun 2022).
      * Both fields are optional — leave them empty to render just the school,

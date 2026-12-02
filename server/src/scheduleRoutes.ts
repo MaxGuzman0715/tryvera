@@ -20,6 +20,7 @@ import {
 import type { ScheduleOverride } from "./scheduleBuild.js";
 import type { User } from "./types.js";
 import { requireIngestToken } from "./interviewRoutes.js";
+import { buildProgress } from "./progressBuild.js";
 
 /**
  * The Schedule tab: one row per person + company + role with a date and state
@@ -290,6 +291,39 @@ export function registerScheduleRoutes(app: Express): void {
         // The same emails the Inbox lists as "Not on the schedule", so the link and the list agree.
         unplaced: [...attentionOf(b)].filter(([id, why]) => why === "not_placed" && visibleEvent(req.user!, b, id)).length,
       });
+    } catch (e) {
+      res.status(500).json({ error: e instanceof Error ? e.message : String(e) });
+    }
+  });
+
+  /**
+   * The Progress page: résumés → replies → interviews → offers, per person.
+   * Sends the facts (per-day résumé counts, one entry per interview process,
+   * rejection-only companies); the page does the period maths, so switching
+   * periods needs no round trip. See progressBuild.ts for how each step is read.
+   */
+  app.get("/api/progress", requireAuth, async (req, res) => {
+    try {
+      const b = await build();
+      const user = req.user!;
+      const persons = new Map([...b.persons].filter(([, p]) => canSeePerson(user, p)));
+      const inInbox = new Set([...b.persons.values()].flatMap((p) => p.profile_ids));
+      const loneProfiles: { id: string; label: string }[] = [];
+      for (const { id } of await listProfiles()) {
+        if (inInbox.has(id) || !canAccessProfile(user, id)) continue;
+        const p = await readProfile(id);
+        if (p) loneProfiles.push({ id, label: p.basic.fullName.trim() || id });
+      }
+      res.json(
+        buildProgress({
+          rows: b.rows,
+          events: [...b.events.values()],
+          apps: await listApplications(),
+          persons,
+          loneProfiles,
+          today: b.today,
+        })
+      );
     } catch (e) {
       res.status(500).json({ error: e instanceof Error ? e.message : String(e) });
     }

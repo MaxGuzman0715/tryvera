@@ -127,6 +127,32 @@ export const NO_RESPONSE_DAYS = 20;
 /** The close reason a withdrawal email sets (one of the page's CLOSE_REASONS). */
 export const WITHDREW = "I withdrew";
 
+/**
+ * The classifier files some interview steps as SCREENING_QUESTION, which
+ * never started a row, so they were on no list: Everforth's "give us a
+ * preferred date and time for a call" (Nov 21) is an intro to book, and
+ * Alight's "You are invited to a Screening" is a to-do like an assessment.
+ * Read those as what they are. Plain forms (a PI survey, a WOTC tax form,
+ * "answer these questions") stay Inbox-only. Only this build sees the
+ * re-read kind; the stored email and the Inbox keep the classifier's label.
+ */
+const SCREEN_INVITE_RE = /\binvit\w*\b[^.;]{0,40}\b(screening|interview)\b|\b(screening|interview)\b[^.;]{0,20}\binvit\w*/i;
+/** A time for a call/screen/interview, asked for outright. */
+const CALL_TIME_RE = /\b(dates?|times?|slots?)\b[^.;]{0,30}\b(call|screen\w*|interview|meeting|chat)\b|\b(call|screen\w*|interview|meeting|chat)\b[^.;]{0,30}\b(dates?|times?|slots?)\b/i;
+/**
+ * Staffing-agency blasts ask for a time too, alongside a résumé, a rate and
+ * work authorization ("Send resume… hourly rate, work authorization,
+ * availability"). Measured Nov 21: ~35 of the 36 time-asking screening emails
+ * were those, mostly through Dice. They are not interviews.
+ */
+const VENDOR_ASK_RE = /\bresume\b|\brate\b|work authori|\bform\b|\breferences\b|\bvendor\b/i;
+function screeningAsRow(ev: InterviewEvent): InterviewEvent {
+  if (ev.verdict !== "ACTION" || ev.kind !== "SCREENING_QUESTION") return ev;
+  if (asksToBook(ev.asked) && CALL_TIME_RE.test(ev.asked) && !VENDOR_ASK_RE.test(ev.asked)) return { ...ev, kind: "SCHEDULING" };
+  if (SCREEN_INVITE_RE.test(ev.subject) || SCREEN_INVITE_RE.test(ev.reason)) return { ...ev, kind: "ASSESSMENT" };
+  return ev;
+}
+
 /** Emails that start or advance a row. Everything else only attaches to an existing one. */
 const ROW_KINDS = new Set(["SCHEDULING", "RESCHEDULE", "NEXT_ROUND", "ASSESSMENT", "OFFER"]);
 const ACTIVE: RoundState[] = ["ask", "pending", "sched", "wait"];
@@ -1033,6 +1059,7 @@ export function buildSchedule(input: BuildInput): BuildResult {
   const unplaced: InterviewEvent[] = [];
   const ordered = inferCompanies(input.events, input.personOf, input.base)
     .filter((e) => e.match_status !== "ignored")
+    .map(screeningAsRow)
     .sort((a, b) => a.received_at.localeCompare(b.received_at));
 
   for (const ev of ordered) {

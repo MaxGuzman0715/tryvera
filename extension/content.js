@@ -1500,7 +1500,8 @@
       }
 
       /* ---- chips + checkbox rows ---- */
-      .toggles { display: flex; gap: 7px; }
+      .toggles { display: flex; flex-wrap: wrap; gap: 7px; }
+      .toggles label.chip { flex: 1 1 28%; }
       label.chip {
         flex: 1; display: flex; align-items: center; gap: 7px; cursor: pointer;
         padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px;
@@ -1901,7 +1902,7 @@
                     <label class="chip" id="grRow"><input type="checkbox" id="gr" /> Résumé</label>
                     <label class="chip"><input type="checkbox" id="gc" /> Cover letter</label>
                     <label class="chip" id="aiRow" title="For AI training / expert platforms (Terac, Mercor, Handshake AI, Outlier…): a shorter résumé written for their screeners. Normal job applications keep the usual résumé."><input type="checkbox" id="aiPlat" /> AI platform</label>
-                    <label class="chip" id="ckRow" title="After the résumé is written, the app checks it for obvious misalignments (the job's field in the current job, wrong employer facts, odd figures) and fixes them with the same rules the résumé was written under. What changed is listed in resume_review.txt. Adds about 2 minutes and 2-3 cents."><input type="checkbox" id="ckRes" /> Check &amp; fix</label>
+                    <label class="chip" id="ckRow" title="After the résumé is written, the app checks it for obvious misalignments (the job's field in the current job, wrong employer facts, odd figures) and fixes them with the same rules the résumé was written under. What changed is listed in resume_review.txt. Adds about 2 minutes and 2-3 cents."><input type="checkbox" id="ckRes" checked /> Check &amp; fix</label>
                   </div>
                   <label class="row" id="baseRow"><input type="checkbox" id="base" /> Use my base résumé instead</label>
                   <div class="btnrow">

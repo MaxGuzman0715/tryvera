@@ -1,0 +1,115 @@
+{
+  "id": "carolina_cartagena",
+  "basic": {
+    "fullName": "Carolina Cartagena",
+    "title": "Senior Software Engineer",
+    "email": "ccartagenac7@gmail.com",
+    "phone": "+1 (346) 612-5122",
+    "location": "The Woodlands, TX, United States",
+    "linkedin": "https://www.linkedin.com/in/carolina-cartagena-11938626b/",
+    "summary": "Senior Software Engineer with more than ten years of building backend services, cloud platforms and data-heavy applications in insurance, banking and consumer fintech, plus four years as a financial risk analyst. Experienced across serverless AWS (Lambda, Step Functions, DynamoDB, CDK), Java and Spring Boot microservices, TypeScript and Python services, event-driven integration, data pipelines and risk analytics. Combines a Computer Science degree with a Master's in Finance, and turns regulated business rules (insurance policy and claims, credit risk, PSD2 open banking) into reliable production systems."
+  },
+  "experience": [
+    {
+      "company": "Liberty Mutual",
+      "location": "United States | Remote",
+      "title": "Senior Software Engineer",
+      "startDate": "Jun 2025",
+      "endDate": "Present",
+      "bullets": [
+        "Built serverless policy-servicing APIs in TypeScript and Python on AWS Lambda, API Gateway and DynamoDB for personal auto and home customers, following Liberty Mutual's serverless-first engineering standard.",
+        "Orchestrated claims-intake workflows with AWS Step Functions and EventBridge, routing first notice of loss from the Liberty Mutual Mobile app and web channels to claims handling with idempotent retries and dead-letter queues.",
+        "Built event services that ingest RightTrack trip data from the mobile app (hard braking, acceleration, nighttime driving, mileage) and deliver the driving score that is applied to a policy at renewal.",
+        "Built services for the policy and claims document store on Amazon S3 and DynamoDB, with metadata indexing, retention rules and access controls for customer documents and claim photos.",
+        "Defined infrastructure as code with AWS CDK shared constructs and built CI/CD pipelines with automated unit, contract and integration tests plus security scanning before every production release.",
+        "Instrumented services with CloudWatch, AWS X-Ray and structured logging, set alarms on error rates and latency, and cut p95 latency of the policy-servicing API from 840 ms to 310 ms by removing synchronous downstream calls.",
+        "Mentored engineers on serverless design, testing and code review, and wrote design documents for new services that went through architecture review."
+      ],
+      "notes": "Direct employer. Bullets are RAW MATERIAL (rewritten per JD). Built 2026-12-01 from the user's career table only: the specific systems are INFERRED from Liberty Mutual's public engineering record (serverless-first AWS, RightTrack, mobile app, document store) - confirm before any live submission. The 840 ms to 310 ms figure is mine, not Carolina's."
+    },
+    {
+      "company": "EPAM Systems",
+      "location": "United States | Remote",
+      "title": "Senior Software Engineer",
+      "startDate": "Jul 2023",
+      "endDate": "May 2025",
+      "consulting": true,
+      "bullets": []
+    },
+    {
+      "company": "BBVA",
+      "location": "Madrid, Spain",
+      "title": "Financial Risk Analyst",
+      "startDate": "Jul 2019",
+      "endDate": "Apr 2023",
+      "bullets": [
+        "Developed and monitored credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions and performance for internal model validation.",
+        "Calculated IFRS 9 expected credit loss provisions, including stage allocation, forward-looking macroeconomic scenarios and the management overlays applied during the COVID-19 period.",
+        "Ran adverse and baseline scenarios for supervisory stress testing, reconciling projected losses and capital impact with finance and model owners before submission.",
+        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two.",
+        "Built Power BI dashboards for portfolio delinquency, migration matrices and concentration limits used by risk committees to track exposures."
+      ]
+    },
+    {
+      "company": "Fintonic",
+      "location": "Madrid, Spain",
+      "title": "Software Engineer",
+      "startDate": "Sep 2015",
+      "endDate": "Jun 2019",
+      "bullets": [
+        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
+        "Developed transaction categorization services that combined rules with machine-learning models in Python, so spending, bank fees and recurring direct debits were grouped automatically.",
+        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
+        "Built the alerts service that notified users of unusual charges, new bank fees and low balances through iOS and Android push notifications, with RabbitMQ queues and PostgreSQL storage."
+      ]
+    },
+    {
+      "company": "Accenture",
+      "location": "Madrid, Spain",
+      "title": "Software Engineer",
+      "startDate": "Jul 2012",
+      "endDate": "Aug 2015",
+      "bullets": [
+        "Developed Java EE and Spring applications for banking clients' online banking and back-office systems, from requirements through testing and production release.",
+        "Built SOAP and REST integration services between core banking platforms and customer-facing channels, handling message mapping, validation and error handling.",
+        "Wrote Oracle PL/SQL procedures and optimized queries for account, payment and reporting modules, and supported data migrations during system upgrades.",
+        "Automated regression testing with JUnit and Selenium in Jenkins pipelines, and triaged production defects with client operations teams.",
+        "Documented technical designs and supported user acceptance testing with client business analysts before each release."
+      ]
+    }
+  ],
+  "skills": [
+    "Languages & Backend: Java, Python, TypeScript, JavaScript, SQL, Kotlin, Bash, Spring Boot, Spring Cloud, Node.js, Express, NestJS, FastAPI, Flask, REST, GraphQL, gRPC, SOAP, WebSockets, webhooks, background jobs",
+    "Serverless & AWS: AWS Lambda, API Gateway, Step Functions, EventBridge, DynamoDB, S3, SQS, SNS, Kinesis, Aurora, RDS, ECS, Fargate, ECR, IAM, Cognito, Secrets Manager, KMS, CloudFormation, AWS CDK, AWS SAM, Serverless Framework",
+    "Frontend & Mobile: React, Next.js, Angular, Redux, React Query, TypeScript, HTML/CSS, Tailwind CSS, Vite, Webpack, React Native, responsive UI, accessibility (WCAG), internal tools and dashboards",
+    "Data Engineering & Streaming: ETL/ELT, data pipelines, Apache Kafka, Amazon Kinesis, RabbitMQ, Apache Spark, PySpark, AWS Glue, Apache Airflow, dbt, change data capture, Parquet, batch and streaming processing, data quality checks",
+    "Databases & Search: PostgreSQL, MySQL, Oracle, SQL Server, DynamoDB, MongoDB, Redis, Amazon Redshift, Snowflake, Elasticsearch/OpenSearch, schema design, indexing, migrations, PL/SQL and query optimization",
+    "AI & Machine Learning: scikit-learn, XGBoost, LightGBM, pandas, NumPy, classification, credit scoring, fraud and anomaly detection, feature engineering, model validation, model monitoring and drift detection, Amazon SageMaker, MLflow",
+    "Generative AI: LLMs, RAG, embeddings, vector search, Amazon Bedrock, OpenAI API, LangChain, prompt engineering, document question answering, summarization, guardrails and evaluation",
+    "Cloud & DevOps: Docker, Kubernetes, Terraform, AWS CDK, GitHub Actions, GitLab CI, Jenkins, AWS CodePipeline, infrastructure as code, blue-green and canary releases, feature flags, Linux",
+    "Observability & Reliability: Amazon CloudWatch, AWS X-Ray, OpenTelemetry, Datadog, Splunk, Prometheus, Grafana, structured logging, distributed tracing, alerting, SLOs, incident response and postmortems",
+    "Security & Compliance: OAuth 2.0, OpenID Connect, JWT, SSO, RBAC, IAM least privilege, encryption at rest and in transit, PII protection, audit logging, OWASP Top 10, PCI DSS, SOC 2, GDPR, PSD2 strong customer authentication",
+    "Architecture & Distributed Systems: Microservices, serverless and event-driven architecture, domain-driven design, API design and versioning, idempotency, retries with backoff, dead-letter queues, sagas, caching, rate limiting, high availability",
+    "Insurance & Banking Domain: property and casualty insurance, policy servicing, quoting and rating, billing, claims intake (FNOL) and handling, usage-based insurance and telematics, core banking integration, payments, account aggregation, open banking (PSD2)",
+    "Risk & Financial Analytics: credit risk modeling (PD, LGD, EAD), IFRS 9 expected credit loss, stress testing, Basel capital, model validation, portfolio monitoring, SAS, Power BI, Tableau, Excel financial modeling",
+    "Testing & Engineering Practices: Git/GitHub, JUnit, Mockito, pytest, Jest, Cypress, Playwright, Selenium, Postman, contract testing (Pact), load testing (k6), TDD, code review, CI/CD, Agile/Scrum, OpenAPI/Swagger documentation"
+  ],
+  "education": [
+    {
+      "school": "Universidad Carlos III de Madrid (UC3M), Spain",
+      "degree": "Master's",
+      "field": "Finance",
+      "startDate": "",
+      "endDate": ""
+    },
+    {
+      "school": "Universidad Carlos III de Madrid (UC3M), Spain",
+      "degree": "Bachelor's",
+      "field": "Computer Science / Informatics Engineering",
+      "startDate": "",
+      "endDate": ""
+    }
+  ],
+  "note": "Carolina's profile, built 2026-12-01 from the user's career table and contact sheet (no LinkedIn export seen: the LinkedIn diff in docs/profile-authoring-playbook.md section 2 is still to do). Liberty Mutual is the anchor (direct); EPAM Systems is consulting (engagements from shared.json); BBVA, Fintonic and Accenture print verbatim. All bullets are INFERRED from each employer's public record and the titles given - confirm with Carolina before live submissions. Figures in BBVA (five days to two) and Liberty Mutual (840 ms to 310 ms) are mine."
+}

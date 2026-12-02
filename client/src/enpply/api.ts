@@ -336,6 +336,7 @@ export const api = {
       body: JSON.stringify(patch),
     }),
   getSchedule: () => req<import("./types").ScheduleResponse>("/api/schedule"),
+  getProgress: () => req<import("./types").ProgressResponse>("/api/progress"),
   markScheduleSeen: () => req<{ ok: boolean; seen_at: string }>("/api/schedule/seen", { method: "POST" }),
   markScheduleRowSeen: (id: string) =>
     req<{ ok: boolean; id: string; at: string }>(`/api/schedule/${encodeURIComponent(id)}/seen`, { method: "POST" }),

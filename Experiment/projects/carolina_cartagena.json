@@ -1,0 +1,79 @@
+{
+  "id": "carolina_cartagena",
+  "note": "Carolina's project store. Liberty Mutual is the anchor; EPAM Systems is consulting; BBVA, Fintonic and Accenture render their stored bullets verbatim.",
+  "projects": [
+    {
+      "company": "Liberty Mutual",
+      "role": "Senior Software Engineer",
+      "dateRange": "Jun 2025 - Present",
+      "flagshipProject": "Liberty Mutual personal insurance platform: policy servicing, claims intake, RightTrack telematics and the document store, built serverless-first on AWS",
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "Liberty Mutual is one of the largest property and casualty insurers in the United States, insuring millions of drivers and homeowners alongside its commercial lines. Its engineering follows a publicly described serverless-first standard: new software is built as functions and managed AWS services first (Lambda, Step Functions, API Gateway, DynamoDB, EventBridge, defined with AWS CDK), with containers as the fallback. A customer gets a quote online or through an agent, buys an auto or home policy, then manages it in the Liberty Mutual Mobile app: digital ID cards, payments, policy changes. When something happens they file a claim from the app with photos, and the claim moves from first notice of loss to an adjuster. Drivers can also enroll in RightTrack, which scores trips recorded by the phone (hard braking, acceleration, night driving, mileage) and applies the score to the policy at renewal. Behind those journeys sit quoting and rating, policy servicing, billing, claims intake and handling, a document store for policy and claims documents, and the data and AI services that price risk, flag suspicious claims and help customers and employees find answers in policy documents. The hard parts are rules that differ state by state, customer personal data that must stay protected, and journeys that must keep working when one downstream system is slow. It touches the front end (web and mobile customer journeys, internal tools for agents and adjusters), the back end (serverless APIs, workflows and event-driven integration), data and AI (telematics scoring, analytics, ML models and generative assistants over documents), and infrastructure and security (infrastructure as code, CI/CD, identity and audit).",
+      "notes": "Publicly documented: serverless-first policy and Lambda/Step Functions/CDK use (AWS case studies, InformationWeek 'How Liberty Mutual's Cloud Journey Led to Going Serverless', AWS Architecture Blog on Liberty IT and CDK); RightTrack inside the Liberty Mutual Mobile app scoring braking, acceleration, night driving and mileage, applied at renewal (libertymutual.com/righttrack); a document management solution on AWS (AWS Database Blog). PLAUSIBLE-BUT-UNSOURCED: the AI clause (risk pricing models, suspicious-claim flagging, document assistants) is kept as ideas, no named internal tools. Carolina's own team and system are NOT known: confirm before live submissions. No invented internal product names, because Liberty Mutual is a searchable giant.",
+      "stackExclusions": [
+        "Azure",
+        "Azure DevOps",
+        "Azure Functions",
+        "Google Cloud",
+        "GCP",
+        "BigQuery",
+        "Cloud Run"
+      ]
+    },
+    {
+      "company": "EPAM Systems",
+      "role": "Senior Software Engineer",
+      "dateRange": "Jul 2023 - May 2025",
+      "consulting": true,
+      "flagshipProject": null,
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "Consulting / client-services company - project summaries are NOT stored here. At generation the code reads shared.json and hands the JD-matched engagements to this company. Do not add a fixed flagship project or bullets."
+    },
+    {
+      "company": "BBVA",
+      "role": "Financial Risk Analyst",
+      "dateRange": "Jul 2019 - Apr 2023",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed and monitored credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions and performance for internal model validation.",
+        "Calculated IFRS 9 expected credit loss provisions, including stage allocation, forward-looking macroeconomic scenarios and the management overlays applied during the COVID-19 period.",
+        "Ran adverse and baseline scenarios for supervisory stress testing, reconciling projected losses and capital impact with finance and model owners before submission.",
+        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two.",
+        "Built Power BI dashboards for portfolio delinquency, migration matrices and concentration limits used by risk committees to track exposures."
+      ]
+    },
+    {
+      "company": "Fintonic",
+      "role": "Software Engineer",
+      "dateRange": "Sep 2015 - Jun 2019",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
+        "Developed transaction categorization services that combined rules with machine-learning models in Python, so spending, bank fees and recurring direct debits were grouped automatically.",
+        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
+        "Built the alerts service that notified users of unusual charges, new bank fees and low balances through iOS and Android push notifications, with RabbitMQ queues and PostgreSQL storage."
+      ]
+    },
+    {
+      "company": "Accenture",
+      "role": "Software Engineer",
+      "dateRange": "Jul 2012 - Aug 2015",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed Java EE and Spring applications for banking clients' online banking and back-office systems, from requirements through testing and production release.",
+        "Built SOAP and REST integration services between core banking platforms and customer-facing channels, handling message mapping, validation and error handling.",
+        "Wrote Oracle PL/SQL procedures and optimized queries for account, payment and reporting modules, and supported data migrations during system upgrades.",
+        "Automated regression testing with JUnit and Selenium in Jenkins pipelines, and triaged production defects with client operations teams.",
+        "Documented technical designs and supported user acceptance testing with client business analysts before each release."
+      ]
+    }
+  ]
+}

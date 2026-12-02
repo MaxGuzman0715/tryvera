@@ -72,7 +72,7 @@ ${expBlock}
 ${profile.skills.length ? `Core: ${profile.skills.slice(0, 6).join(", ")}${profile.skills.length > 6 ? " …" : ""}` : "[Template] List skills from your profile; group as ML, languages, platforms if helpful."}
 
 ## Education
-${profile.education[0] ? `${profile.education[0].school} — ${profile.education[0].degree} (${profile.education[0].field})` : "[Template] School — Degree, field (years)"}
+${profile.education[0] ? [profile.education[0].school, [profile.education[0].degree, profile.education[0].field].filter((s) => s?.trim()).join(", ")].filter(Boolean).join(" — ") : "[Template] School — Degree, field (years)"}
 `;
 }
 

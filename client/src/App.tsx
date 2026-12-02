@@ -8,6 +8,7 @@ import Apply from "./enpply/pages/Apply";
 import Result from "./enpply/pages/Result";
 import Logs from "./enpply/pages/Logs";
 import Interviews from "./enpply/pages/Interviews";
+import Progress from "./enpply/pages/Progress";
 import Schedule from "./enpply/pages/Schedule";
 import { useInterviewCounts } from "./enpply/useInterviewCounts";
 import Config from "./enpply/pages/Config";
@@ -55,6 +56,7 @@ const KNOWN_ROUTE_PATTERNS: RegExp[] = [
   /^\/result\/[^/]+$/,
   /^\/logs$/,
   /^\/interviews$/,
+  /^\/progress$/,
   /^\/schedule$/,
   /^\/config$/,
   /^\/playground$/,
@@ -120,6 +122,10 @@ function Layout({ children }: { children: ReactNode }) {
               <IconInbox />
               Inbox
               {attention > 0 && <span className="nav-badge soft" title={`${attention} email${attention === 1 ? "" : "s"} need your attention`}>{attention}</span>}
+            </NavLink>
+            <NavLink to="/progress" className={navClass} title="How far résumés get: replies, interviews, next rounds, offers">
+              <IconChart />
+              Progress
             </NavLink>
           </nav>
 
@@ -286,6 +292,14 @@ function AppShell() {
           element={
             <RequireAuth>
               <Schedule />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/progress"
+          element={
+            <RequireAuth>
+              <Progress />
             </RequireAuth>
           }
         />
