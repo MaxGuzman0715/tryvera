@@ -50,6 +50,11 @@ const FLAG_META: { key: keyof EnpplifyFeatureFlags; label: string; help: string 
     help: "Pre-tick the panel’s “Cover letter” checkbox. Off by default.",
   },
   {
+    key: "check_resume_default",
+    label: "Check & fix résumé by default",
+    help: "Pre-tick the panel’s “Check & fix” checkbox: after the résumé is written, an AI check looks for obvious misalignments and fixes them automatically (about 2 minutes and 2-3 cents more). On by default. You can still untick it per job.",
+  },
+  {
     key: "manual_company_role",
     label: "Enter company & role manually",
     help: "Show an “enter company & role manually” toggle in the panel. With it on, a log-only run (no résumé/CV) skips the extraction AI and uses the company/role you type. Off by default.",

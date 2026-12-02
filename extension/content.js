@@ -2344,6 +2344,9 @@
       // AI-platform résumé only when ticked by hand: platform application forms live on
       // all kinds of sites, so nothing guesses it from the address.
       aiEl.checked = false;
+      // Dashboard setting (Tryvify settings → "Check & fix résumé by default"). A server
+      // that predates the setting sends no value: keep the box ticked.
+      ckEl.checked = enpplifySettings.flags?.check_resume_default !== false;
     }
     // Until the user hand-toggles it, the base checkbox follows the active
     // profile's saved default. After a manual change, only correct an

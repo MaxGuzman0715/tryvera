@@ -310,6 +310,7 @@ export type EnpplifyFeatureFlags = {
   drop_to_upload: boolean;
   gen_resume_default: boolean;
   gen_cover_letter_default: boolean;
+  check_resume_default: boolean;
   manual_company_role: boolean;
 };
 

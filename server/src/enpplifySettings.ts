@@ -38,6 +38,8 @@ export type EnpplifyFeatureFlags = {
    */
   gen_resume_default: boolean;
   gen_cover_letter_default: boolean;
+  /** Pre-tick the panel's "Check & fix" box (AI check + automatic fix of the résumé). */
+  check_resume_default: boolean;
   /**
    * Show an "enter company & role manually" toggle in the panel. When the user
    * turns that toggle on and runs a log-only generation (no résumé/CV), the
@@ -74,6 +76,7 @@ export const DEFAULT_FLAGS: EnpplifyFeatureFlags = {
   drop_to_upload: true,
   gen_resume_default: false,
   gen_cover_letter_default: false,
+  check_resume_default: true,
   manual_company_role: false,
 };
 
@@ -95,6 +98,7 @@ const flagsSchema = z
     drop_to_upload: z.boolean().default(true),
     gen_resume_default: z.boolean().default(false),
     gen_cover_letter_default: z.boolean().default(false),
+    check_resume_default: z.boolean().default(true),
     manual_company_role: z.boolean().default(false),
   })
   .partial();
