@@ -66,6 +66,13 @@ const EXTRA_JD_TOOLS = [
   // ".NET Core", ".NET Framework", "Dapper" and "Web APIs" by name; none were in the vocabulary,
   // so whether they survived the skills trim was down to the model.
   ".NET Core", ".NET Framework", "Dapper", "Web APIs",
+  // The vocabulary skips items under 3 characters, so "C#" (a .NET posting's core language) was never
+  // a job tool and nothing protected it.
+  "C#", "F#",
+  // Identity platforms a posting can name as its main tool, kept here in case extraction leaves them out
+  // of the skills it returns (Affirm's IAM role is "primarily SailPoint"). Not Workday/Salesforce: they
+  // appear in ATS footers and employer names, which would make them false requirements.
+  "SailPoint", "Auth0", "Okta", "OneLogin", "Ping Identity",
 ];
 
 /**

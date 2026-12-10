@@ -8,23 +8,23 @@
     "location": "Houston, TX",
     "linkedin": "https://www.linkedin.com/in/sean-fitzgerald-sfitz911",
     "github": "https://github.com/SFitz911",
-    "summary": "Senior Software Engineer with over nine years of building and shipping production software across consulting, freelance and founder-led work. Experienced across backend services and REST APIs, full-stack web applications, data pipelines and integrations, cloud and container infrastructure, AI/LLM-enabled workflows, payments, security and platform reliability. Has delivered integration services for retail and healthcare clients at Accenture and founded a freight brokerage whose in-house software he architects and builds with a small engineering team, translating business requirements into reliable production systems."
+    "summary": "Senior Software Engineer with over nine years of building and shipping production software across consulting and independent work. Experienced across backend services and REST APIs, full-stack web applications, data pipelines and integrations, cloud and container infrastructure, AI/LLM-enabled applications, self-hosted models, payments and platform reliability. Delivered integration services for retail and healthcare clients at Accenture, and since 2024 has built LLM applications independently, from multi-provider routing and RAG to self-hosted models and model evaluation."
   },
   "experience": [
     {
-      "company": "Apex Freight Capital",
-      "title": "Software Engineer",
+      "company": "Freelance",
+      "title": "AI & Software Engineer",
       "startDate": "2024",
       "endDate": "Present",
-      "location": "Houston, TX",
+      "location": "Houston, TX | Remote",
       "bullets": [
-        "Founded Apex Freight Capital, a freight brokerage for steel, oversized equipment and infrastructure loads, and leads the small engineering team that builds its in-house software in Python, TypeScript and Docker instead of buying a brokerage platform.",
-        "Built the AI Gmail Manager (Python, scikit-learn, SQLite) that classifies freight, quote and carrier email, learns priorities from starred messages and answers questions about the inbox, cutting daily email triage from about 90 minutes to 25.",
-        "Built AI Jarvis 2.0, the company's AI command center, with agent routing, task queues and a human approval step before anything reaches a customer or carrier, plus provider switching across OpenAI, Anthropic and DeepSeek, usage tracking and health monitoring.",
-        "Built a containerized RAG API (FastAPI, ChromaDB, Ollama) that answers questions over company documents such as rate confirmations, carrier packets, permit rules and operating procedures, with Swagger docs and GitHub Actions CI/CD.",
-        "Self-hosted DeepSeek-Coder on rented Vast.ai GPUs behind FastAPI and Gradio as a private coding assistant, with a Docker image and idempotent bootstrap that rebuild a destroyed instance and serve again in under 5 minutes.",
-        "Built Mozart Dueling AI to review the company's own code before release: it sends the same code to GPT-4 and DeepSeek, scores both reviews on 11 criteria including correctness, security, error handling and test coverage, and picks the stronger answer.",
-        "Built Python lead research that normalizes government award records and resolves recipients to companies through entity matching, keeping the source behind every signal, to find infrastructure projects that will need heavy freight."
+        "Built AI Jarvis 2.0, an AI command center with agent routing, task queues and a human approval step, plus provider switching across the OpenAI, Anthropic and DeepSeek APIs, a relational store, usage tracking and health monitoring.",
+        "Built a containerized RAG API with FastAPI, ChromaDB and Ollama, with persistent vector storage, Swagger and ReDoc documentation and a GitHub Actions CI/CD pipeline.",
+        "Self-hosted DeepSeek-Coder 1.3B Instruct on Vast.ai GPU instances (Mozart R2D2) behind FastAPI and Gradio, with a Docker image and idempotent bootstrap that rebuild a destroyed instance and serve again in under 5 minutes.",
+        "Built Mozart Dueling AI, a Python and Tkinter evaluation tool that sends the same code to OpenAI GPT-4 and DeepSeek, scores both reviews across 11 criteria including correctness, security, error handling and test coverage, and picks the stronger answer.",
+        "Deployed a text-to-video avatar generator running the 19B-parameter LTX-2 model in FP8 on Vast.ai H100 80GB instances, with a FastAPI backend, Streamlit UI, IC-LoRA face training and a setup script that restores about 40 GB of weights on each fresh instance.",
+        "Built Wolfpack Recall at the Cognee hackathon, a FastAPI and Docker service on Render that keeps evidence in Cognee graph memory and answers through Anthropic Claude.",
+        "Built an AI email-triage tool for a freight brokerage in Python, scikit-learn and SQLite that classifies freight, quote and carrier email and learns priorities from starred messages, cutting daily triage from about 90 minutes to 25."
       ]
     },
     {
@@ -75,5 +75,5 @@
       "endDate": ""
     }
   ],
-  "note": "Sean's REAL history (user, 2026-11-10), software-only for the job market: Apex Freight Capital, Founder & Software Engineer, 2024-Present (anchor: his real projects framed as the brokerage's in-house software, per the user), Accenture Backend Engineer 2021-2024 (consulting, engagements from shared.json), freelance software developer 2017-2021 (verbatim). Left out on purpose: all EMS/paramedic roles, San Jacinto A.A.S.; education dates blank to avoid an age signal. The AI-evaluation work lives only in sean_fitzgerald_ai."
+  "note": "Sean's REAL history (user, 2026-12-09): independent AI & software engineer 2024-Present (anchor), Accenture Backend Engineer 2021-2024 (consulting, engagements from shared.json), freelance software developer 2017-2021 (verbatim). Left out on purpose: all EMS/paramedic roles, San Jacinto A.A.S.; education dates blank to avoid an age signal. The AI-evaluation contract entry lives only in sean_fitzgerald_ai. SWE profile (user, 2026-12-09): Apex Freight Capital removed (CEO role hurts SWE applications); its email-triage tool lives in the self-employed anchor without naming the company; company email kept (user, 2026-12-09). sean_fitzgerald_ai keeps Apex as Founder & CEO."
 }

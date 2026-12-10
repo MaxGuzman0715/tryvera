@@ -184,6 +184,25 @@
       ],
       "client": "an HR-technology company",
       "summary": "Delivered a talent platform for an HR-technology company, matching candidates to roles across a multi-million-profile pool. Built the ingestion and normalization pipeline over resumes and job data, an embedding-based matching/ranking system that lifted recruiter-accepted matches, a candidate-facing application flow, and analytics for employers. The central challenges were matching relevance and fairness with bias-aware ranking and guardrail metrics, normalizing extremely messy free-text inputs, and holding p95 candidate search latency."
+    },
+    {
+      "industry": "Manufacturing / Engineering Software / CAD",
+      "label": "engineering-software",
+      "aliases": [
+        "manufacturing",
+        "engineering software",
+        "CAD",
+        "PLM",
+        "mechanical engineering",
+        "industrial",
+        "hardware",
+        "design review",
+        "automotive",
+        "aerospace",
+        "3D"
+      ],
+      "client": "a venture-backed engineering-software startup selling design review to mechanical engineering teams",
+      "summary": "Built the backend for automated 3D design review. Customers uploaded STEP exports from SolidWorks, Creo and OnShape; an ingestion service read them with OpenCascade, healed small gaps and unit mismatches, and traversed the B-rep into a face-adjacency graph of faces, edges and surface types. Deterministic design-for-manufacturing checks ran on that graph (minimum wall thickness by ray casting between opposite faces, draft angle against the pull direction, hole depth-to-diameter), each returning the faces it flagged as evidence. A second path embedded part descriptors with PyTorch so reviewers could pull similar past parts and their review decisions, surfacing unusual geometry as candidates rather than verdicts. Results flowed into the reviewer workflow as annotated findings that engineers accepted or dismissed, and those decisions fed back into rule tuning."
     }
   ]
 }

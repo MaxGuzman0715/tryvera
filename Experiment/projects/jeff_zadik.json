@@ -1,0 +1,83 @@
+{
+  "id": "jeff_zadik",
+  "note": "Jeff's project store. PROS is the anchor; Accenture is consulting; HPE and BMC Software render their stored bullets verbatim.",
+  "projects": [
+    {
+      "company": "PROS Holdings",
+      "role": "Senior Software Engineer",
+      "dateRange": "Jan 2025 - Present",
+      "flagshipProject": "PROS Kairos + Real-Time Dynamic Pricing + PROS Shopping & Merchandising + PROS Revenue Management",
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "PROS Kairos is the agentic airline retailing platform where an airline's pricing, revenue management and offer teams decide what to sell, to whom and at what price, so a flight search returns a complete priced offer instead of a static fare from a filed table. A traveler searches on the airline's website, mobile app, a travel agency or an NDC partner channel; PROS Shopping takes that search at high look-to-book volume; PROS Real-Time Dynamic Pricing prices it in the moment from live demand and willingness-to-pay; PROS Merchandising adds ancillaries and dynamic bundles fitted to the traveler; PROS Kairos offer construction assembles fares and ancillaries from real-time inventory into one offer; and PROS Revenue Management forecasts demand by origin and destination and optimizes the network, so the bid prices behind every offer reflect what is actually selling. Analysts work in role-based Kairos workspaces with an AI assistant they can ask in plain language, on a shared data foundation that connects market, behavioral and operational data. It is used by airlines of every size, so load is measured in shopping requests and priced offers flowing around the clock from every sales channel, not in logged-in users. It touches the front end (analyst workspaces, offer and pricing controls, shopping and booking flows), the back end (shopping, pricing, offer construction and inventory services), the data/AI side (demand forecasting, willingness-to-pay and network optimization, the Kairos AI assistant and agent workflows) and the governance layer (pricing guardrails, access control, audit and the uptime commitments airlines run their channels on).",
+      "notes": "SOURCED 2026-12-05 (web search, vendor pages and trade press) from the user's PROS product list: PROS Kairos - launched Oct 12 2026 as an agentic airline retailing platform; role-based workspaces and a natural-language AI assistant; pillars Offer Optimization, Offer Construction and Offer Marketing; built on the Databricks Data + AI Platform so airlines connect market, behavioral and operational data without migrating; Kairos Offer Management integrates with IBS Software iRetail Order Management alongside legacy PSS (pros.com/pros-kairos, pros.com/news press release, PhocusWire). Real-Time Dynamic Pricing - continuous, demand-driven pricing; vendor claims 13B+ transactions/day, 99.99% uptime SLA, 350B+ annual shopping transactions at sub-second response, NDC and web channels (pros.com/products/airline-dynamic-pricing-software, pros.com/solutions/continuous-pricing, pros.com/pros-platform). PROS Shopping - built for high look-to-book search volume; flexible offer-expiration policies, vendor claims up to 20% lower transaction cost (pros.com/products/shopping). PROS Merchandising - design, price and distribute ancillaries and dynamic bundles fitted to traveler context across direct and NDC; dynamic ancillary pricing (pros.com/products/merchandising). PROS Revenue Management (RM Advantage) - algorithmic, elasticity-driven O&D forecasting incl. bookings and cancellations, Bayesian methods; network optimization by linear program and leg optimization by dynamic program producing bid prices; willingness-to-pay optimization (pros.com/products/rm-advantage). Cloud: PROS is a Microsoft Azure partner (Microsoft Global ISV Partner of the Year). VENDOR FIGURES ARE PRODUCT-WIDE, NOT JEFF'S - never put them in a bullet as his result. NOT FOUND, so NOT claimed: Jeff's own team, which languages PROS engineers use day to day. IDENTITY: PROS Holdings, Inc., Houston TX (pros.com). Corrected back from SolarWinds on 2026-12-05 by the user. RULES carried over from Rohit and Hansal anchors: keep every named system in title case exactly as listed; NO digits in this description; scale is described by its unit only; stage shape (one flow, a scale unit, the 'It touches' sweep), NO stack inventory, so the résumé writer pulls the stack from the JD.",
+      "stackExclusions": [
+        "Google Cloud",
+        "GCP",
+        "BigQuery",
+        "Cloud Run",
+        "GKE",
+        "AWS Lambda",
+        "DynamoDB",
+        "PHP",
+        "Laravel",
+        "Ruby on Rails",
+        "Vercel",
+        "Netlify",
+        "Firebase",
+        "Supabase"
+      ],
+      "spans": [
+        "frontend",
+        "backend",
+        "ai_data",
+        "infrastructure",
+        "security_governance"
+      ]
+    },
+    {
+      "company": "Accenture",
+      "role": "Senior Software Engineer",
+      "dateRange": "Sep 2018 - Dec 2024",
+      "consulting": true,
+      "flagshipProject": null,
+      "isRecentTwo": true,
+      "bulletsProvided": false,
+      "bullets": [],
+      "description": "Consulting / client-services company - project summaries are NOT stored here. At generation the code reads shared.json and hands the JD-matched engagements to this company. Do not add a fixed flagship project or bullets."
+    },
+    {
+      "company": "Hewlett Packard Enterprise",
+      "role": "Software Engineer",
+      "dateRange": "Sep 2016 - Aug 2018",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed features for HPE OneView, the software-defined infrastructure management platform, building REST API resources that let customers provision and update servers, storage and networking from templates.",
+        "Built firmware and driver update orchestration for HPE Synergy composable infrastructure, sequencing updates across frames and compute modules so workloads stayed available during maintenance windows.",
+        "Contributed to the OneView Python SDK and automation samples, and validated API behavior against the published REST specification so customer scripts did not break between releases.",
+        "Implemented server health monitoring and alert forwarding using Redfish and iLO interfaces, normalizing hardware events into actionable alerts for operations teams.",
+        "Built automated API and regression test suites in Python and Jenkins pipelines that ran against lab hardware before every release."
+      ],
+      "description": "",
+      "notes": ""
+    },
+    {
+      "company": "BMC Software",
+      "role": "Software Developer",
+      "dateRange": "Jul 2013 - Aug 2016",
+      "isRecentTwo": false,
+      "bulletsProvided": true,
+      "bullets": [
+        "Developed Java features for BMC's IT operations management products at its Houston headquarters, including job scheduling and monitoring capabilities used by enterprise operations teams.",
+        "Built REST APIs and integration adapters that connected BMC workload automation with enterprise applications, databases and file-transfer systems, with validation and error handling for failed jobs.",
+        "Wrote SQL against Oracle and SQL Server repositories for job history, alerting and reporting features, and optimized slow queries behind the operator dashboards.",
+        "Built web UI components with JavaScript and AngularJS for monitoring consoles, and fixed customer-reported defects in collaboration with support engineers.",
+        "Automated unit and integration tests with JUnit and Selenium in Jenkins, and documented designs and release notes for each feature."
+      ],
+      "description": "",
+      "notes": ""
+    }
+  ]
+}

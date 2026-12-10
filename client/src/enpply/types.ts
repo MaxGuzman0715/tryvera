@@ -39,6 +39,8 @@ export type Profile = {
   experience: Experience[];
   skills: string[];
   education: Education[];
+  /** Non-engineering roles printed verbatim under their own heading after Experience. */
+  otherExperience?: { heading: string; entries: Experience[] };
 };
 
 export type ApplicationLogEntry = {

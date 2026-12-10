@@ -66,6 +66,27 @@ export const profileBodySchema = z.object({
   experience: z.array(experienceSchema),
   skills: z.array(z.string()),
   education: z.array(educationSchema),
+  /**
+   * Optional non-engineering roles (a business the candidate owns, an earlier career).
+   * Printed VERBATIM under its own heading after Experience; never sent to the writer,
+   * never tailored, never counted as an engineering role.
+   */
+  otherExperience: z
+    .object({
+      heading: z.string().min(1),
+      entries: z.array(experienceSchema),
+    })
+    .optional(),
+  /**
+   * Optional per-profile bullet counts for the tailored roles. Unset keeps the résumé
+   * prompt's defaults (7 for the direct employer, 10-12 for the consulting employer).
+   */
+  bulletCounts: z
+    .object({
+      direct: z.number().int().min(3).max(12).optional(),
+      consulting: z.number().int().min(3).max(14).optional(),
+    })
+    .optional(),
 });
 
 export type Profile = z.infer<typeof profileBodySchema>;

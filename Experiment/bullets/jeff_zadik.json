@@ -1,0 +1,133 @@
+{
+  "id": "jeff_zadik",
+  "basic": {
+    "fullName": "Jeff Zadik",
+    "title": "Senior Software Engineer",
+    "email": "jeffery.zadik@outlook.com",
+    "phone": "+1 (713) 231-6250",
+    "location": "Houston, TX, United States",
+    "linkedin": "https://www.linkedin.com/in/jeff-family/",
+    "summary": "Senior Software Engineer with 13 years building backend services, data pipelines, cloud platforms and enterprise software at PROS, Accenture, Hewlett Packard Enterprise and BMC Software. Experienced across Java and Spring Boot microservices, Python, Go, C# and .NET, TypeScript and SQL, Azure and AWS, streaming and batch data pipelines, machine learning in production, REST API design and CI/CD. Builds real-time pricing, offer and AI retailing services for airlines at PROS today, after six years delivering client platforms at Accenture and earlier work on infrastructure management and IT operations software."
+  },
+  "experience": [
+    {
+      "company": "PROS Holdings",
+      "location": "Houston, TX",
+      "title": "Senior Software Engineer",
+      "startDate": "Jan 2025",
+      "endDate": "Present",
+      "bullets": [
+        "Build full-stack and AI capabilities across PROS Kairos, the agentic airline retailing platform where pricing, revenue management and offer teams work, spanning Real-Time Dynamic Pricing, PROS Shopping & Merchandising and PROS Revenue Management.",
+        "Engineer the backend services behind PROS Real-Time Dynamic Pricing that price each flight search in the moment from live demand and willingness-to-pay, under the sub-second response and high-availability commitments airlines run their direct and NDC channels on.",
+        "Built PROS Kairos offer construction services that assemble fares, ancillaries and bundles from real-time inventory into one priced offer, so the offer a traveler sees on search is the one they can book.",
+        "Optimized PROS Shopping for heavy look-to-book search traffic from airline websites, mobile apps, travel agencies and NDC partners, with caching and offer-expiration policies that stop repeated pricing work on searches that never book.",
+        "Developed PROS Merchandising features that let airlines design, price and distribute ancillaries and dynamic bundles fitted to the traveler's context across direct and NDC channels.",
+        "Delivered the data pipelines feeding PROS Revenue Management, bringing historical bookings, cancellations and live market signals into origin-and-destination demand forecasting and network optimization so bid prices follow what is actually selling.",
+        "Embedded the PROS Kairos AI assistant and agent workflows on a shared data foundation connecting market, behavioral and operational data, letting analysts ask questions in plain language and act on recommendations inside role-based workspaces, with pricing guardrails and audit on every change."
+      ],
+      "notes": "Direct employer and ANCHOR (PROS, Jan 2025-Present; briefly mis-set to SolarWinds and corrected back by the user 2026-12-05). Bullets are RAW MATERIAL in the Rohit/Hansal shape: idea-level, every one names a real PROS product from the user's list (Kairos, Real-Time Dynamic Pricing, Shopping & Merchandising, Revenue Management), no stack and no figures (the writer pulls the stack from the JD; vendor figures in projects notes are product-wide, not Jeff's). Jeff's own team is NOT known - confirm before live submissions."
+    },
+    {
+      "company": "Accenture",
+      "location": "Houston, TX",
+      "title": "Senior Software Engineer",
+      "startDate": "Sep 2018",
+      "endDate": "Dec 2024",
+      "consulting": true,
+      "bullets": []
+    },
+    {
+      "company": "Hewlett Packard Enterprise",
+      "location": "Houston, TX",
+      "title": "Software Engineer",
+      "startDate": "Sep 2016",
+      "endDate": "Aug 2018",
+      "bullets": [
+        "Developed features for HPE OneView, the software-defined infrastructure management platform, building REST API resources that let customers provision and update servers, storage and networking from templates.",
+        "Built firmware and driver update orchestration for HPE Synergy composable infrastructure, sequencing updates across frames and compute modules so workloads stayed available during maintenance windows.",
+        "Contributed to the OneView Python SDK and automation samples, and validated API behavior against the published REST specification so customer scripts did not break between releases.",
+        "Implemented server health monitoring and alert forwarding using Redfish and iLO interfaces, normalizing hardware events into actionable alerts for operations teams.",
+        "Built automated API and regression test suites in Python and Jenkins pipelines that ran against lab hardware before every release."
+      ],
+      "notes": "Prints verbatim. INFERRED: HPE OneView / Synergy (REST API, Python SDK, firmware update orchestration, Redfish/iLO) were built largely out of HPE's Houston-area sites in 2016-2018. Confirm Jeff's actual product."
+    },
+    {
+      "company": "BMC Software",
+      "location": "Houston, TX",
+      "title": "Software Developer",
+      "startDate": "Jul 2013",
+      "endDate": "Aug 2016",
+      "bullets": [
+        "Developed Java features for BMC's IT operations management products at its Houston headquarters, including job scheduling and monitoring capabilities used by enterprise operations teams.",
+        "Built REST APIs and integration adapters that connected BMC workload automation with enterprise applications, databases and file-transfer systems, with validation and error handling for failed jobs.",
+        "Wrote SQL against Oracle and SQL Server repositories for job history, alerting and reporting features, and optimized slow queries behind the operator dashboards.",
+        "Built web UI components with JavaScript and AngularJS for monitoring consoles, and fixed customer-reported defects in collaboration with support engineers.",
+        "Automated unit and integration tests with JUnit and Selenium in Jenkins, and documented designs and release notes for each feature."
+      ],
+      "notes": "Prints verbatim. INFERRED: BMC is headquartered in Houston; workload automation (Control-M) and IT operations management. Product names kept generic on purpose - confirm Jeff's actual product."
+    }
+  ],
+  "skills": [
+    "Languages & Backend: Java, Python, Go, Kotlin, C#, .NET, TypeScript, JavaScript, SQL, PL/SQL, Bash, Spring Boot, Spring Cloud, Hibernate, ASP.NET Core, FastAPI, Django, Celery, Node.js, NestJS, Express, REST, GraphQL, gRPC, WebSockets and Protocol Buffers",
+    "Frontend & Visualization: React, Redux, React Query, Next.js, Angular, AngularJS, RxJS, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Webpack, Vite, D3.js, ECharts, analyst workspaces, pricing and forecast dashboards, real-time data grids and web accessibility (a11y)",
+    "AI & Machine Learning: Python, PyTorch, TensorFlow, scikit-learn, XGBoost, LightGBM, pandas, NumPy, Hugging Face Transformers, demand forecasting, time-series forecasting, price elasticity and willingness-to-pay modeling, Bayesian methods, neural-network price recommendations, recommendation systems, anomaly detection, classification, NLP, feature engineering, A/B testing and model evaluation",
+    "Generative & Agentic AI: LLMs, RAG, embeddings, vector search, semantic search, hybrid retrieval, reranking, LangChain, LlamaIndex, LangGraph, Semantic Kernel, OpenAI API, Azure OpenAI, Amazon Bedrock, Anthropic API, Google Gemini API, pgvector, Pinecone, prompt engineering, fine-tuning, agentic systems, multi-agent systems, tool use, multi-step tool calling, Model Context Protocol (MCP), structured output and JSON-mode generation, guardrails, LLM evaluation, LLM-as-a-judge, Ragas, prompt versioning and regression suites, open-weight models (Llama 3, Mistral), vLLM, Claude Code, Cursor, GitHub Copilot and AI-assisted development",
+    "Data Engineering & Streaming: Apache Kafka, Kafka Streams, Kafka Connect, Apache Spark, PySpark, Apache Flink, Apache Airflow, Databricks, Delta Lake, lakehouse architecture, Snowflake, dbt, AWS Glue, Amazon Kinesis, Azure Event Hubs, Azure Data Factory, Debezium, Avro, Parquet, ETL/ELT, change data capture, telemetry ingestion pipelines, data contracts, schema registry and data quality checks",
+    "Databases, Search & Retrieval: PostgreSQL, SQL Server, Azure SQL, Oracle, MySQL, MariaDB, IBM Db2, Amazon Aurora, Amazon Redshift, ClickHouse, MongoDB, Cosmos DB, Cassandra, Redis, Elasticsearch/OpenSearch, vector stores (pgvector, Pinecone, FAISS, Chroma), time-series data modeling, indexing, partitioning, sharding, replication, migrations and query optimization",
+    "Cloud & Platform: Azure, AWS, AKS, App Service, Azure Functions, Service Bus, Event Grid, Key Vault, Entra ID, Azure Monitor, EC2, S3, RDS, ECS, EKS, SQS, SNS, API Gateway, CloudFormation, CloudWatch, IAM, Docker, Kubernetes, Helm, Argo CD, Terraform, Bicep, GitHub Actions, GitLab CI, Azure DevOps, Jenkins, infrastructure as code, multi-tenant SaaS operations, blue-green and canary deploys, load balancing and autoscaling",
+    "MLOps & Model Systems: MLflow, Kubeflow, Amazon SageMaker, Azure ML, Databricks Model Serving, Triton Inference Server, ONNX, BentoML, feature stores, model serving, batch and real-time inference, experiment tracking, model registries, CI/CD for models and drift monitoring",
+    "Observability & Reliability: OpenTelemetry, Prometheus, Grafana, Datadog, Splunk, ELK Stack, Jaeger, PagerDuty, Azure Monitor, Application Insights, structured logging, distributed tracing, profiling, SLOs/SLAs, error budgets, alerting, on-call practice, incident response and postmortems, capacity planning and load testing",
+    "Security, Identity & Compliance: OAuth 2.0, OpenID Connect, JWT, SAML, SSO, SCIM, RBAC, TLS, mTLS, encryption at rest and in transit, HashiCorp Vault, AWS KMS, Azure Key Vault, secrets management, audit logging, secure software supply chain, SBOM and build integrity, OWASP Top 10, threat modeling, SOC 2 and FedRAMP",
+    "Architecture & Distributed Systems: Microservices, monolith decomposition, event-driven architecture, domain-driven design, CQRS, event sourcing, multi-tenant SaaS, idempotency, exactly-once semantics, backpressure, rate limiting, circuit breakers, retries and dead-letter queues, caching strategies, API design and versioning, high availability and disaster recovery",
+    "Pricing, Revenue Management & Airline Retailing: real-time dynamic pricing, continuous pricing, offer construction and offer management, offers and orders (ONE Order), NDC and direct channels, airline shopping and high look-to-book search, ancillaries and dynamic bundling, merchandising, origin-and-destination (O&D) revenue management, demand and cancellation forecasting, network and leg optimization (linear and dynamic programming), bid prices, willingness-to-pay optimization, inventory and availability, PSS and GDS integration, pricing guardrails and B2B price optimization and CPQ",
+    "Enterprise Integration & IT Operations: IBM MQ, RabbitMQ, ActiveMQ, Apache Camel, MuleSoft, Kong, Apigee, SOAP, XML, JSON, webhooks, Salesforce, SAP, Microsoft Dynamics, ServiceNow, file-transfer and batch integration, infrastructure management APIs, Redfish and iLO, workload automation and job scheduling, strangler fig pattern and anti-corruption layers",
+    "Testing & Engineering Practices: Git, trunk-based development, code review, Agile, Scrum, JUnit, Mockito, pytest, Jest, Playwright, Cypress, Selenium, Postman, JMeter, Locust, k6, Pact, unit/integration/end-to-end testing, TDD, contract testing, load testing, static analysis, feature flags, OpenAPI/Swagger and technical design documents"
+  ],
+  "education": [
+    {
+      "school": "University of Houston",
+      "degree": "B.S. in Computer Science",
+      "field": "",
+      "startDate": "",
+      "endDate": ""
+    },
+    {
+      "school": "Stephen F. Austin State University",
+      "degree": "",
+      "field": "Journalism",
+      "startDate": "",
+      "endDate": ""
+    }
+  ],
+  "bulletCounts": {
+    "direct": 8,
+    "consulting": 10
+  },
+  "note": "2026-12-05: skills rebuilt to the Hansal/Rohit level (14 lines; full AI & ML, Generative & Agentic AI, Data Engineering, MLOps lines) on the user's instruction that Jeff must apply to data engineering and AI/ML jobs and has these skills. 2026-12-05 (final): anchor is PROS - a brief switch to SolarWinds was the user's mistake and was reverted; anchor rebuilt from the user's PROS product list (Kairos, Real-Time Dynamic Pricing, Shopping & Merchandising, Revenue Management); summary, AI, cloud (Azure first) and a Pricing, Revenue Management & Airline Retailing skill line written for PROS. 2026-12-04: education set by the user (University of Houston B.S. in Computer Science; Stephen F. Austin State University, Journalism) with NO years on purpose - do not add dates. bulletCounts: 8 PROS bullets, 10 Accenture bullets. Jeff's job-application profile, built 2026-12-03 from the user's career table (PROS Jan 2025-Present, Accenture Sep 2018-Dec 2024, HPE Sep 2016-Aug 2018, BMC Jul 2013-Aug 2016, all Houston; University of Houston B.S. CS Sep 2009-May 2013). REPLACES the career in the hand-built AI-training résumé of 2026-12-01 (Definitive Healthcare / Braze / Uber Eats / Deloitte / Texas Tech), which is now stale. NO Snorkel here: job-application résumés leave AI-training work out. PROS is the anchor (direct); Accenture is consulting (engagements from shared.json); HPE and BMC print verbatim. All bullets INFERRED from public records - confirm with Jeff. 2026-12-04: added otherExperience (Real Estate & Business: Jeffrey David Real Estate Group LLC President Jan 2018-Present; Degeurin Realty Real Estate Agent Mar 2019-Present; verbatim) and Stephen F. Austin State University, Journalism (no dates/degree given).",
+  "otherExperience": {
+    "heading": "Real Estate & Business Experience",
+    "entries": [
+      {
+        "company": "Jeffrey David Real Estate Group LLC",
+        "location": "Houston, TX",
+        "title": "President",
+        "startDate": "Jan 2018",
+        "endDate": "Present",
+        "bullets": [
+          "Own and run a residential real estate business in the Houston area, responsible for client relationships, transactions and the company's finances.",
+          "Oversee marketing, listings and day-to-day operations alongside a full-time software engineering career."
+        ]
+      },
+      {
+        "company": "Degeurin Realty, Inc.",
+        "location": "Greater Houston",
+        "title": "Real Estate Agent",
+        "startDate": "Mar 2019",
+        "endDate": "Present",
+        "bullets": [
+          "Represent buyers and sellers in residential transactions across Greater Houston, from pricing and showings through negotiation and closing."
+        ]
+      }
+    ]
+  }
+}

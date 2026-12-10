@@ -6,12 +6,12 @@
       "company": "Liberty Mutual",
       "role": "Senior Software Engineer",
       "dateRange": "Jun 2025 - Present",
-      "flagshipProject": "Liberty Mutual personal insurance platform: policy servicing, claims intake, RightTrack telematics and the document store, built serverless-first on AWS",
+      "flagshipProject": "Liberty Mutual Mobile + RightTrack + Accident Assistance on the AWS serverless architecture",
       "isRecentTwo": true,
       "bulletsProvided": false,
       "bullets": [],
-      "description": "Liberty Mutual is one of the largest property and casualty insurers in the United States, insuring millions of drivers and homeowners alongside its commercial lines. Its engineering follows a publicly described serverless-first standard: new software is built as functions and managed AWS services first (Lambda, Step Functions, API Gateway, DynamoDB, EventBridge, defined with AWS CDK), with containers as the fallback. A customer gets a quote online or through an agent, buys an auto or home policy, then manages it in the Liberty Mutual Mobile app: digital ID cards, payments, policy changes. When something happens they file a claim from the app with photos, and the claim moves from first notice of loss to an adjuster. Drivers can also enroll in RightTrack, which scores trips recorded by the phone (hard braking, acceleration, night driving, mileage) and applies the score to the policy at renewal. Behind those journeys sit quoting and rating, policy servicing, billing, claims intake and handling, a document store for policy and claims documents, and the data and AI services that price risk, flag suspicious claims and help customers and employees find answers in policy documents. The hard parts are rules that differ state by state, customer personal data that must stay protected, and journeys that must keep working when one downstream system is slow. It touches the front end (web and mobile customer journeys, internal tools for agents and adjusters), the back end (serverless APIs, workflows and event-driven integration), data and AI (telematics scoring, analytics, ML models and generative assistants over documents), and infrastructure and security (infrastructure as code, CI/CD, identity and audit). Around those systems sits a review and correctness function: code written by other engineers is reviewed against written standards for correctness, error handling, security and test coverage before it is merged; contract, integration and edge-case tests define what correct behavior is, so a change is judged against a known-good expectation; scores and model outputs (RightTrack driving scores, risk and claims models) are checked against independently recomputed results before they reach a policy; and answers from generative assistants over policy and claims documents are checked against the source document for accuracy.",
-      "notes": "Publicly documented: serverless-first policy and Lambda/Step Functions/CDK use (AWS case studies, InformationWeek 'How Liberty Mutual's Cloud Journey Led to Going Serverless', AWS Architecture Blog on Liberty IT and CDK); RightTrack inside the Liberty Mutual Mobile app scoring braking, acceleration, night driving and mileage, applied at renewal (libertymutual.com/righttrack); a document management solution on AWS (AWS Database Blog). PLAUSIBLE-BUT-UNSOURCED: the AI clause (risk pricing models, suspicious-claim flagging, document assistants) is kept as ideas, no named internal tools. Carolina's own team and system are NOT known: confirm before live submissions. No invented internal product names, because Liberty Mutual is a searchable giant. AI-TWIN ADDITION (2026-12-01): the review and correctness clause is PLAUSIBLE-BUT-UNSOURCED, written in the shape of rajeev_kumar_ai's Shopify review clause; it describes normal engineering practice, no named internal tools.",
+      "description": "Liberty Mutual Mobile is where a Liberty Mutual auto or home customer manages their insurance - ID cards, payments, policy changes and claims - so what the app shows has to match the policy exactly as the insurer holds it. A customer acts in Liberty Mutual Mobile; the request reaches the policy-servicing, payment and claims services built on Liberty Mutual's AWS serverless architecture; RightTrack records trips from the phone (braking, acceleration, night driving, mileage), scores them and applies the score to the policy at renewal; Accident Assistance, switched on with RightTrack, uses the phone's sensors to detect a crash, confirms with the driver, sends a tow truck or emergency help and opens the claim; and the policy and claims document store keeps every document and photo behind it. Around those systems sits a review and correctness function: code written by other engineers is reviewed against written standards for correctness, error handling, security and test coverage before it is merged; contract, integration and edge-case tests define what correct behavior is, so a change is judged against a known-good expectation; scores and model outputs (RightTrack driving scores, risk and claims models) are checked against independently recomputed results before they reach a policy; and answers from generative assistants over policy and claims documents are checked against the source document for accuracy. It serves a national personal auto and home book, so load is measured in policyholders, policies, RightTrack trips and claims - and a single storm can turn into a surge of crash detections and claim filings in one day. It touches the front end (Liberty Mutual Mobile and the tools agents and adjusters use), the back end (serverless policy, payment and claims services and workflows), the data/AI side (RightTrack scoring, claims analytics and assistants over policy documents) and the governance layer (protection of customer personal data, access control and audit).",
+      "notes": "Publicly documented: serverless-first policy and Lambda/Step Functions/CDK use (AWS case studies, InformationWeek 'How Liberty Mutual's Cloud Journey Led to Going Serverless', AWS Architecture Blog on Liberty IT and CDK); RightTrack inside the Liberty Mutual Mobile app scoring braking, acceleration, night driving and mileage, applied at renewal (libertymutual.com/righttrack); a document management solution on AWS (AWS Database Blog). PLAUSIBLE-BUT-UNSOURCED: the AI clause (risk pricing models, suspicious-claim flagging, document assistants) is kept as ideas, no named internal tools. Carolina's own team and system are NOT known: confirm before live submissions. No invented internal product names, because Liberty Mutual is a searchable giant. AI-TWIN ADDITION (2026-12-01): the review and correctness clause is PLAUSIBLE-BUT-UNSOURCED, written in the shape of rajeev_kumar_ai's Shopify review clause; it describes normal engineering practice, no named internal tools. 2026-12-05: named systems confirmed by the user's research: RightTrack, Liberty Mutual Mobile, Accident Assistance, AWS serverless architecture. RULES carried over from Rohit and Hansal anchors: keep RightTrack, Liberty Mutual Mobile and Accident Assistance in title case exactly as written; NO digits in this description; scale is described by its unit only. SOURCED 2026-12-05: Accident Assistance = phone-sensor crash detection in the Liberty Mutual app, enrolled with RightTrack, confirms with the driver then may initiate 911 to the device location, sends tow/emergency services and helps file a claim; needs location and data (libertymutual.com/safedriving, safeco.com/accident-assistance terms). RESHAPED TO A STAGE 2026-12-05 (same shape as Rohit's ANVIL and Hansal's Wealthsimple anchors): one flow through RightTrack, Liberty Mutual Mobile, Accident Assistance and the AWS serverless architecture, a scale unit, the 'It touches' sweep; no stack inventory beyond 'AWS serverless'.",
       "stackExclusions": [
         "Azure",
         "Azure DevOps",
@@ -19,7 +19,22 @@
         "Google Cloud",
         "GCP",
         "BigQuery",
-        "Cloud Run"
+        "Cloud Run",
+        "AKS",
+        "GKE",
+        "PHP",
+        "Laravel",
+        "Ruby on Rails",
+        "Vercel",
+        "Netlify",
+        "Firebase"
+      ],
+      "spans": [
+        "frontend",
+        "backend",
+        "ai_data",
+        "infrastructure",
+        "security_governance"
       ]
     },
     {
@@ -49,37 +64,25 @@
       ]
     },
     {
-      "company": "BBVA",
-      "role": "Financial Risk Analyst",
-      "dateRange": "Jul 2019 - Apr 2023",
-      "isRecentTwo": false,
-      "bulletsProvided": true,
-      "bullets": [
-        "Developed and validated credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions, limitations and performance for independent model validation.",
-        "Recomputed IFRS 9 expected credit loss figures independently in Python to verify production model outputs, tracing every discrepancy to its source data or assumption before month-end sign-off.",
-        "Reviewed model documentation and back-testing results against internal validation standards, writing findings on where a model's stated behavior and its observed performance disagreed.",
-        "Ran adverse and baseline stress-testing scenarios and reconciled projected losses and capital impact with finance and model owners before supervisory submission.",
-        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two."
-      ]
-    },
-    {
       "company": "Fintonic",
-      "role": "Software Engineer",
-      "dateRange": "Sep 2015 - Jun 2019",
+      "role": "Senior Software Engineer",
+      "dateRange": "Sep 2016 - Apr 2023",
       "isRecentTwo": false,
       "bulletsProvided": true,
       "bullets": [
-        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
-        "Developed transaction categorization services combining rules with machine-learning models in Python, and measured categorization accuracy against hand-checked transaction samples before each model release.",
-        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
-        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
-        "Wrote unit and integration tests for bank-connector edge cases (expired credentials, duplicated transactions, currency and date formats) and reviewed peers' pull requests against the team's checklist."
+        "Led backend development of Fintonic's account aggregation platform in Java and Spring Boot, connecting users' bank and card accounts and normalizing their transactions into a single view in the iOS and Android apps.",
+        "Designed the PSD2 account information and payment initiation services, with OAuth 2.0 and strong customer authentication, as Fintonic became the first Spanish fintech authorized by the Bank of Spain for both licences.",
+        "Built the data pipelines and scoring service behind FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Built the loan marketplace services that matched users with personal-loan offers from partner lenders based on their FinScore, including partner API integrations, eligibility rules and an auditable record of every offer shown.",
+        "Developed transaction categorization services that combined rules with machine-learning models in Python, so spending, bank fees and recurring direct debits were grouped automatically.",
+        "Built the alerts service that notified users of unusual charges, new bank fees and low balances through iOS and Android push notifications, with RabbitMQ queues and services running on AWS.",
+        "Mentored engineers and led code and design reviews, and moved services onto Docker-based CI/CD pipelines with automated unit and integration tests before each release."
       ]
     },
     {
       "company": "Accenture",
       "role": "Software Engineer",
-      "dateRange": "Jul 2012 - Aug 2015",
+      "dateRange": "Jul 2013 - Aug 2016",
       "isRecentTwo": false,
       "bulletsProvided": true,
       "bullets": [

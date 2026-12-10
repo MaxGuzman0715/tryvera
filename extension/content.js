@@ -2324,6 +2324,8 @@
   // settings load), so later settings refreshes never clobber the user's
   // per-page toggles of Résumé / Cover letter.
   let genDefaultsApplied = false;
+  let ckManuallySet = false;
+  ckEl.addEventListener("change", () => { ckManuallySet = true; });
   function flagOn(key) {
     return !!enpplifySettings.flags?.[key];
   }
@@ -2344,10 +2346,12 @@
       // AI-platform résumé only when ticked by hand: platform application forms live on
       // all kinds of sites, so nothing guesses it from the address.
       aiEl.checked = false;
-      // Dashboard setting (Tryvify settings → "Check & fix résumé by default"). A server
-      // that predates the setting sends no value: keep the box ticked.
-      ckEl.checked = enpplifySettings.flags?.check_resume_default !== false;
     }
+    // Dashboard setting (Tryvify settings → "Check & fix résumé by default"). Re-read on
+    // every settings load so a change in the dashboard reaches tabs that were already
+    // open; a hand toggle on this page wins. A server that predates the setting sends
+    // no value: keep the box ticked.
+    if (!ckManuallySet) ckEl.checked = enpplifySettings.flags?.check_resume_default !== false;
     // Until the user hand-toggles it, the base checkbox follows the active
     // profile's saved default. After a manual change, only correct an
     // impossible state (on, but no base résumé for this profile).

@@ -42,11 +42,12 @@ import {
   skillsSectionItems,
   checkerLlm,
   type ResumeCheck,
+  type TailoredContent,
 } from "./resumeCheck.js";
 import { stripMarkdownFence, normalizeDashes } from "./markdownToHtml.js";
 import { projectRoot } from "./paths.js";
 import { assignToolsPerJob, describeConflicts, findToolConflicts } from "./anchorGuard.js";
-import { disciplineDomain, isNamedTool, loadJdToolVocabulary, restoreDroppedJdTools, splitTopLevel, trimSkills } from "./jdTools.js";
+import { buildJdToolVocabulary, disciplineDomain, isNamedTool, loadJdToolVocabulary, restoreDroppedJdTools, splitTopLevel, trimSkills } from "./jdTools.js";
 import { jstHmsCompact, jstMonthDayUnderscore, nowJstIso } from "./timeJst.js";
 import {
   compactLlmErrorForLog,
@@ -128,6 +129,30 @@ async function loadSharedProjects(): Promise<SharedProject[]> {
   } catch {
     return [];
   }
+}
+
+/**
+ * A profile's `bulletCounts` rewrites the résumé prompt's fixed counts (9-10 direct, 10-12
+ * consulting) for that profile's runs only. Each phrase is matched literally; a prompt
+ * variant that does not contain it is left as it is.
+ */
+export function applyBulletCounts(prompt: string, bc: { direct?: number; consulting?: number }): string {
+  const WORDS: Record<number, string> = { 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten" };
+  let p = prompt;
+  if (bc.direct) {
+    const n = bc.direct;
+    p = p
+      .replace("Write 9-10 tech-focused bullets", `Write EXACTLY ${n} tech-focused bullets`)
+      .replace("Ten is a ceiling", `${WORDS[n] ?? n} is a ceiling`)
+      .replace("the direct role's 9-10 must", `the direct role's ${n} must`)
+      .replace("DIRECT company's 9-10 (", `DIRECT company's ${n} (`)
+      .replace("DIRECT ROLE: 9-10 bullets", `DIRECT ROLE: exactly ${n} bullets`);
+  }
+  if (bc.consulting) {
+    const n = String(bc.consulting);
+    p = p.replace("and 10-12 for the", `and ${n} for the`).replace("split the 10-12 bullets", `split the ${n} bullets`);
+  }
+  return p;
 }
 
 async function loadProfileProjects(profileId: string): Promise<ProfileProject[]> {
@@ -826,7 +851,16 @@ function renderResumeFromStructured(
         .sort((a, b) => b.end - a.end)
         .map((x) => x.block)
     : expBlocks;
-  const experienceSection = `## Experience\n${printedBlocks.join("\n\n")}`;
+  // Non-engineering roles print verbatim under their own heading, right after Experience.
+  const other = profile.otherExperience;
+  const otherBlocks = (other?.entries ?? []).map((exp) => {
+    const lines = (exp.bullets ?? []).map((b) => b.trim()).filter(Boolean).map((b) => `- ${b}`).join("\n");
+    const locationLine = exp.location?.trim() ? `\n${exp.location.trim()}` : "";
+    return `### ${exp.company} | ${exp.title} (${exp.startDate} – ${exp.endDate})${locationLine}${lines ? `\n${lines}` : ""}`;
+  });
+  const experienceSection =
+    `## Experience\n${printedBlocks.join("\n\n")}` +
+    (other && otherBlocks.length ? `\n\n## ${other.heading.trim()}\n${otherBlocks.join("\n\n")}` : "");
   const educationSection = `## Education\n${eduBlocks.join("\n")}`;
 
   // Section order is theme-specific:
@@ -1065,6 +1099,42 @@ async function buildResumeDoc(params: {
   }
   if (verbose) {
     await verbose.writeSection("resume-generation — parsed", JSON.stringify(content, null, 2));
+  }
+
+  // Coverage guard (code, not the model): a job tool the anchor does not run has exactly one home,
+  // the consulting bullets (tools_only_here). The writer was seen ignoring that list outright - a
+  // .NET posting got 0 .NET bullets - and the check's restore pass only covers tools a FIX dropped,
+  // never ones the first draft skipped. Same restore message, medium effort (low ignores it).
+  if (misplacedTools.length && last2.some((t) => t.consulting)) {
+    const asTailored = (c: GenResumeContent): TailoredContent => ({
+      summary: String(c.summary ?? ""),
+      companies: (c.companies ?? []).map((x) => ({
+        company: String(x?.company ?? ""),
+        bullets: Array.isArray(x?.bullets) ? x.bullets.map(String) : [],
+      })),
+    });
+    const missingFrom = (c: TailoredContent) => {
+      const text = c.companies.flatMap((x) => x.bullets).join(" | ").toLowerCase();
+      return misplacedTools.filter((t) => !text.includes(t.trim().toLowerCase()));
+    };
+    const current = asTailored(content);
+    const missing = missingFrom(current);
+    if (missing.length) {
+      try {
+        const raw = await chatJson<unknown>(
+          "resume-restore-tools",
+          params.resumePrompt,
+          buildRestoreUser(userMessage, current, missing),
+          { ...params.resumeLlm, reasoningEffort: "medium" },
+          verbose
+        );
+        const restored = acceptRepair(current, raw);
+        if (restored && missingFrom(restored).length < missing.length) content = restored;
+        else console.warn("[enpply] resume: job tools still in no bullet:", missing.join(", "));
+      } catch {
+        /* keep the first draft */
+      }
+    }
   }
 
   // Match each generated block back to its profile index by company name; fall back
@@ -1447,6 +1517,7 @@ export async function runGeneration(params: {
   if (params.ai_platform === true) {
     prompts.resume = await readVariant("resume", AI_PLATFORM_RESUME_VARIANT);
   }
+  if (profile.bulletCounts) prompts.resume = applyBulletCounts(prompts.resume, profile.bulletCounts);
 
   if (verbose) {
     await verbose.writeSection(
@@ -1533,13 +1604,10 @@ export async function runGeneration(params: {
   // + answers don't need the heavy extraction. An explicit `extractionStepKey`
   // (e.g. the Q&A-slot path) still wins. Both fall back to the global default.
   const extractionStepKey = params.extractionStepKey ?? (wantResume ? "extraction" : "extractionLite");
-  // Variation A (the direct employer's direction) only stays out of the hiring company's business
-  // when this step reasons at medium: at low it dropped that rule in every measured run. A per-run
-  // effort still wins; a cheap no-résumé run keeps the env default.
-  const extractionLlm: LlmRuntimeConfig = (() => {
-    const c = withEffort(resolveStepModel(extractionStepKey, tierSettings, llmTiers));
-    return wantResume && !params.reasoningEffort ? { ...c, reasoningEffort: "medium" } : c;
-  })();
+  // Uses the env default effort (low). Forcing medium here (Dec 1) made extraction ~5× the
+  // reasoning tokens and ~1 min slower per résumé with no measurable gain in anchor use, so it
+  // was reverted Dec 4.
+  const extractionLlm: LlmRuntimeConfig = withEffort(resolveStepModel(extractionStepKey, tierSettings, llmTiers));
   if (params.extractionOverride) {
     // Manual company/role (log-only): skip the LLM entirely. Build a minimal
     // extraction so the folder name, duplicate check, log entry, and result.json
@@ -1642,7 +1710,16 @@ export async function runGeneration(params: {
         ? extraction.skills.map((s) => String(s).trim()).filter(Boolean)
         : [...profile.skills];
     {
-      const vocab = await loadJdToolVocabulary(path.join(projectRoot(), "Experiment", "bullets"));
+      // The JD decides what counts as a job tool, not which profiles happen to list it. Add every named
+      // tool extraction carried into this résumé's skills (it reads the JD), so a posting's own platform
+      // (SailPoint, Auth0) is counted and placed in a bullet even when no stored profile spells it.
+      const vocab = new Map(await loadJdToolVocabulary(path.join(projectRoot(), "Experiment", "bullets")));
+      // Product names only: every word capitalised, a digit or a symbol ("Ping Identity", "SailPoint").
+      // Extraction also writes phrases ("streaming with Kafka", "CI/CD pipelines") that are not tools.
+      const productName = (s: string) => s.split(/\s+/).every((w) => /^[A-Z0-9.+#/]/.test(w));
+      for (const [k, v] of buildJdToolVocabulary([extraction.skills])) {
+        if (!vocab.has(k) && productName(v.item)) vocab.set(k, v);
+      }
       const { restored, skills, tools } = restoreDroppedJdTools({
         jd: job_description,
         variations: extraction.variations ?? [],

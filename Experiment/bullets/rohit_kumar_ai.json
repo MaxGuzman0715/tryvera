@@ -1,0 +1,117 @@
+{
+  "id": "rohit_kumar_ai",
+  "basic": {
+    "fullName": "Rohit Kumar",
+    "title": "Staff Software Engineer",
+    "email": "rohit917684@gmail.com",
+    "phone": "+1 (437) 269-7684",
+    "location": "Mississauga, Ontario, Canada | Remote",
+    "summary": "Staff Software Engineer with over a decade writing and reviewing production code at Google, RBC, Deloitte and ANVIL, and a year of contract AI-training work on Snorkel AI and Handshake AI building agentic coding tasks and RL-style environments for frontier models, each with a Dockerized environment, a task brief, a verified reference solution and deterministic tests. Grades model-written code and agent trajectories against rubrics with a written justification for every rating, and reviews other contributors' tasks. Deepest in Python, distributed systems, data and ML pipelines, search and retrieval, and security and access control.",
+    "linkedin": "https://www.linkedin.com/in/kumarr3205/"
+  },
+  "experience": [
+    {
+      "company": "ANVIL",
+      "location": "Canada | Remote",
+      "title": "Staff Software Engineer",
+      "startDate": "Jan 2026",
+      "endDate": "Present",
+      "bullets": [
+        "Build full-stack and AI capabilities across the ANVIL Platform, the shared mission-data environment Canadian defence and security organizations connect intelligence, operations and planning through, spanning All-Source Ingestion and Fusion, the Mission Ontology beneath it, and AI Enrichment.",
+        "Architected All-Source Ingestion and Fusion into scalable storage organised around the Mission Ontology, so records arriving from separate sources resolve against one configurable entity model instead of sitting as parallel copies that disagree.",
+        "Engineer the Python backend services behind the platform's analytical workflows, the REST contracts its distributed services agree on, and the PostgreSQL schemas, migrations and data contracts that hold the structured mission data underneath them.",
+        "Delivered the Mission Applications analysts work in - threat-network exploration, analytical workflow execution and real-time visualization - including the Tactical Edge interfaces that stay usable in disconnected environments.",
+        "Embedded the AI Enrichment path that annotates, classifies and links incoming records, and the search and retrieval layer over Elasticsearch that analysts query that enriched data through.",
+        "Maintain Data History and Lineage alongside attribute-based access control, so provenance and every access record are preserved as information evolves and each analyst sees only what their attributes permit."
+      ],
+      "paragraphs": [],
+      "notes": "Six bullets mapped onto the anchor: the ANVIL Platform and its end-to-end path, All-Source Ingestion and Fusion over the Mission Ontology, the Python/PostgreSQL backend and its data contracts, the Mission Applications and Tactical Edge front end, the AI Enrichment and Elasticsearch retrieval path, and Data History and Lineage with attribute-based access control. Written as the project universe, not a fixed stack - the writer selects per JD from inside it. Tense is mixed deliberately (Build / Architected / Engineer / Delivered / Embedded / Maintain) so the set does not read as one generated block. Stack names are limited to what the anchor notes in Experiment/projects evidence from hiring posts (Python, REST, PostgreSQL, TypeScript, React, Elasticsearch); Kafka, Redpanda, Docker and Kubernetes stay out of the bullets because they appear there only as preferred items. The capitalised system names are ANVIL's own published capability language used as proper nouns - see the anchor notes for what is verifiable and what is not."
+    },
+    {
+      "company": "Deloitte",
+      "location": "Remote",
+      "title": "Senior Software Engineer",
+      "startDate": "Jun 2022",
+      "endDate": "Dec 2025",
+      "bullets": [],
+      "paragraphs": [],
+      "notes": "Deloitte is a consulting / client-services firm; the role is engineering delivered on client engagements. Kept industry-neutral in the profile. At generation, shared.json supplies the JD-matched anonymised client engagements.",
+      "consulting": true
+    },
+    {
+      "company": "Snorkel AI and Handshake AI",
+      "location": "Remote",
+      "title": "AI Training Contributor, Software Engineering (Contract)",
+      "startDate": "Sep 2025",
+      "endDate": "Aug 2026",
+      "bullets": [
+        "Built terminal-based coding tasks and RL-style environments for frontier-model training from real bug fixes and feature changes: a Dockerized environment that runs offline, a task brief, a verified reference solution and deterministic tests, calibrated so shortcut and plausible but wrong fixes fail and an alternative correct fix still passes.",
+        "Graded model-written code and multi-step agent trajectories against rubrics for correctness, edge cases, security and whether the tests actually exercise the change, with a written justification for every rating.",
+        "Reviewed other contributors' tasks for guideline adherence, flagging ambiguous instructions, vacuous tests and reward-hacking paths where an agent could pass the checks without solving the problem."
+      ],
+      "paragraphs": [],
+      "notes": "Contract AI-training work (Snorkel AI expert network and Handshake AI), Sep 2025 - Aug 2026, alongside Deloitte and ANVIL. Taken from the Rohit_Kumar_Askable résumé (Nov 2026). AI-platform résumés ONLY: never add to rohit_kumar. Kept at index 2 so ANVIL/Deloitte remain the two tailored roles; AI-platform renders sort by end date. Prints VERBATIM."
+    },
+    {
+      "company": "RBC",
+      "location": "Toronto, Ontario, Canada ",
+      "title": "Senior Software Engineer",
+      "startDate": "May 2020",
+      "endDate": "May 2022",
+      "bullets": [
+        "Built AI personalization in RBC's mobile banking app for 1.5M+ users, generating personalized insights across spending analysis, automatic savings, budgeting and cash-flow forecasting.",
+        "Designed and developed the core payment routing algorithms that selected rails and settlement paths for client-initiated transfers across the bank's channels.",
+        "Engineered the transaction categorisation and insight-generation path so incoming activity was classified and scored in near real time before it reached the customer's screen.",
+        "Delivered the backend services behind the in-app insights, budgets and forecast surfaces, holding latency and correctness under the volumes retail banking runs at.",
+        "Worked within the audit, access-control and regulatory requirements that govern customer financial data at a Canadian retail bank."
+      ],
+      "paragraphs": [],
+      "notes": "Renders verbatim (index 2+). NOMI, RBC's in-app AI money assistant, plus the payment-routing work."
+    },
+    {
+      "company": "Google",
+      "location": "Toronto, Ontario, Canada ",
+      "title": "Software Engineer",
+      "startDate": "Apr 2015",
+      "endDate": "May 2020",
+      "bullets": [
+        "Built and enhanced internal observability systems including logging, metrics, and distributed tracing integrations to improve production debugging and system visibility. ",
+        "Assisted in on-call production support by diagnosing live incidents, performing root-cause analysis, and implementing hotfixes to restore service stability under tight SLAs. ",
+        "Developed automation scripts and internal tooling to streamline deployment workflows, reducing manual intervention in release processes across engineering teams. ",
+        "Contributed to performance tuning of backend services, including query optimization, caching strategies, and reduction of request latency in high-throughput systems. ",
+        "Supported data infrastructure pipelines by improving reliability of event ingestion workflows and ensuring consistency across distributed processing jobs. ",
+        "Collaborated with SRE and platform engineering teams to improve system resilience through retry mechanisms, failover handling, and load balancing enhancements. ",
+        "Participated in migration and refactoring efforts to modernize legacy services into microservice-based architectures with improved scalability and maintainability."
+      ],
+      "paragraphs": [],
+      "notes": "Renders verbatim (index 2+). Internal observability, release tooling and service reliability work."
+    }
+  ],
+  "skills": [
+    "AI Evaluation & Training: grading model-written code, agent trajectory review, rubric-based evaluation, reference solutions, coding task design, RL environments, evaluation harnesses, LLM output evaluation, reward-hacking detection, guideline adherence, quality review",
+    "Languages & Backend: Python, TypeScript, JavaScript, Java, Go, Rust, C#, .NET, SQL, PL/pgSQL, Bash, FastAPI, Django, Celery, Spring Boot, Node.js, NestJS, Express, REST, GraphQL, gRPC, WebSockets and Protocol Buffers",
+    "Frontend & Visualization: React, Redux, Zustand, React Query, Next.js, Svelte, Angular, Vue, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Webpack, Vite, React Native, D3.js, Deck.gl, MapLibre, real-time dashboards, geospatial map interfaces, graph and network visualization and web accessibility (a11y)",
+    "AI & Machine Learning: Python, PyTorch, TensorFlow, scikit-learn, XGBoost, pandas, NumPy, Hugging Face Transformers, recommendation and personalization models, ranking, entity resolution and record linkage, anomaly detection, fraud detection, classification, forecasting, time-series analysis, NLP, named-entity recognition, feature engineering, A/B testing and model evaluation",
+    "Generative & Agentic AI: LLMs, RAG, embeddings, vector search, semantic search, hybrid retrieval, reranking, LangChain, LlamaIndex, LangGraph, OpenAI API, Anthropic API, Google Gemini API, pgvector, Pinecone, prompt engineering, fine-tuning, agentic systems, multi-agent systems, tool use, multi-step tool calling, Model Context Protocol (MCP), structured output and JSON-mode generation, guardrails, LLM evaluation, LLM-as-a-judge, Ragas, prompt versioning and regression suites, open-weight models (Llama 3, Mistral), vLLM and self-hosted inference",
+    "Data Engineering & Streaming: Apache Kafka, Kafka Streams, Redpanda, Apache Spark, Apache Beam, Apache Flink, Apache Airflow, Dagster, BigQuery, Snowflake, dbt, Debezium, Avro, Parquet, ETL/ELT, change data capture, all-source ingestion and fusion, data contracts, schema registry and schema evolution",
+    "Databases, Search & Retrieval: PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, DynamoDB, Bigtable, Spanner, Cassandra, Neo4j, Redis, Memcached, Elasticsearch/OpenSearch, Apache Solr, vector stores (pgvector, Pinecone, FAISS, Chroma), knowledge graphs, ontology and graph data modeling, full-text and faceted search, relevance tuning, indexing, partitioning, sharding, replication, migrations and query optimization",
+    "Cloud & Platform: AWS, GCP, Azure, EC2, S3, Lambda, RDS, EKS, SQS, SNS, API Gateway, GKE, Cloud Run, Pub/Sub, BigQuery, Docker, Kubernetes, Helm, Argo CD, Terraform, GitHub Actions, GitLab CI, Jenkins, Bazel, infrastructure as code, blue-green and canary deploys, air-gapped and on-premise deployment, load balancing and autoscaling",
+    "MLOps & Model Systems: MLflow, Kubeflow, Vertex AI, Amazon SageMaker, TensorFlow Serving, Triton Inference Server, ONNX, feature stores, model serving, batch and real-time inference, experiment tracking, model registries and drift monitoring",
+    "Observability & Reliability: OpenTelemetry, Prometheus, Grafana, Datadog, Splunk, ELK Stack, Jaeger, PagerDuty, structured logging, distributed tracing, profiling and flame graphs, SLOs/SLAs, error budgets, alerting, on-call practice, incident response and postmortems, capacity planning and load testing",
+    "Security, Identity & Access Control: OAuth 2.0, OpenID Connect, JWT, SAML, SSO, SCIM, RBAC, attribute-based access control (ABAC), Open Policy Agent, data classification and handling, need-to-know enforcement, audit logging, data provenance and lineage, TLS, mTLS, encryption at rest and in transit, AES-256, HashiCorp Vault, AWS KMS, secrets management, OWASP Top 10, threat modeling, PCI DSS, SOC 2 and PIPEDA",
+    "Architecture & Distributed Systems: Microservices, monolith decomposition, event-driven architecture, domain-driven design, CQRS, event sourcing, idempotency, exactly-once semantics, consistency models, backpressure, rate limiting, circuit breakers, retries and dead-letter queues, caching strategies, API design and versioning, multi-region high availability and disaster recovery",
+    "Geospatial, Mission & Intelligence Systems: Geospatial data processing, PostGIS, GDAL, GeoJSON, vector and raster tiles, spatial indexing, coordinate reference systems, link analysis and threat-network exploration, entity and relationship modeling, all-source intelligence workflows, analytical workflow orchestration, sensor and telemetry feeds, real-time collaboration, tactical-edge and disconnected operation, offline-first sync and conflict resolution and NATO interoperability standards",
+    "Financial Systems & Payments: Payments and money movement, payment routing and orchestration, authorization and settlement, ACH, EFT, Interac e-Transfer, ISO 20022, SWIFT, double-entry accounting, general ledger, balances and positions, reconciliation and break resolution, fraud and risk scoring, customer personalization and next-best-action, KYC, AML and regulated financial reporting",
+    "Testing & Engineering Practices: Git, trunk-based development, code review, Agile, Scrum, sprint planning, pytest, Hypothesis, property-based testing, JUnit, Jest, Playwright, Cypress, Locust, k6, Pact, unit/integration/end-to-end testing, TDD, contract testing, load testing, static analysis, feature flags and technical design documents"
+  ],
+  "education": [
+    {
+      "school": "Carleton University",
+      "degree": "Bachelor of Science",
+      "field": "Computer Science",
+      "startDate": "2009",
+      "endDate": "2014"
+    }
+  ],
+  "note": "AI-training / evaluation twin of rohit_kumar, created 2026-12-07 from the Rohit_Kumar_Askable résumé. The server uses it automatically when rohit_kumar is chosen with the AI platform box ticked ('<id>_ai' twin). SAME companies, titles, dates, locations and education as the base profile, plus the Snorkel AI / Handshake AI contract (Sep 2025 - Aug 2026), which the base profile leaves out on purpose."
+}

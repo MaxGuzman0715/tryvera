@@ -7,7 +7,7 @@
     "phone": "+1 (346) 612-5122",
     "location": "The Woodlands, TX, United States",
     "linkedin": "https://www.linkedin.com/in/carolina-cartagena-11938626b/",
-    "summary": "Senior Software Engineer with more than ten years of building backend services, cloud platforms and data-heavy applications in insurance, banking and consumer fintech, plus four years as a financial risk analyst. Experienced across serverless AWS (Lambda, Step Functions, DynamoDB, CDK), Java and Spring Boot microservices, TypeScript and Python services, event-driven integration, data pipelines and risk analytics. Combines a Computer Science degree with a Master's in Finance, and turns regulated business rules (insurance policy and claims, credit risk, PSD2 open banking) into reliable production systems."
+    "summary": "Senior Software Engineer with 13 years building backend services, cloud platforms and data-heavy applications in insurance, consumer fintech and banking. Experienced across serverless AWS (Lambda, Step Functions, DynamoDB, CDK), Java and Spring Boot microservices, TypeScript and Python services, event-driven integration and data pipelines. Spent nearly seven years at Fintonic building account aggregation, PSD2 open banking, credit scoring and lending services, and turns regulated business rules (insurance policy and claims, open banking, credit) into reliable production systems."
   },
   "experience": [
     {
@@ -17,15 +17,14 @@
       "startDate": "Jun 2025",
       "endDate": "Present",
       "bullets": [
-        "Built serverless policy-servicing APIs in TypeScript and Python on AWS Lambda, API Gateway and DynamoDB for personal auto and home customers, following Liberty Mutual's serverless-first engineering standard.",
-        "Orchestrated claims-intake workflows with AWS Step Functions and EventBridge, routing first notice of loss from the Liberty Mutual Mobile app and web channels to claims handling with idempotent retries and dead-letter queues.",
-        "Built event services that ingest RightTrack trip data from the mobile app (hard braking, acceleration, nighttime driving, mileage) and deliver the driving score that is applied to a policy at renewal.",
-        "Built services for the policy and claims document store on Amazon S3 and DynamoDB, with metadata indexing, retention rules and access controls for customer documents and claim photos.",
-        "Defined infrastructure as code with AWS CDK shared constructs and built CI/CD pipelines with automated unit, contract and integration tests plus security scanning before every production release.",
-        "Instrumented services with CloudWatch, AWS X-Ray and structured logging, set alarms on error rates and latency, and cut p95 latency of the policy-servicing API from 840 ms to 310 ms by removing synchronous downstream calls.",
-        "Mentored engineers on serverless design, testing and code review, and wrote design documents for new services that went through architecture review."
+        "Build full-stack and AI capabilities across Liberty Mutual Mobile, the app auto and home customers use to manage policies, pay and file claims, spanning its policy-servicing and claims services, RightTrack and Accident Assistance on Liberty Mutual's AWS serverless architecture.",
+        "Architected the serverless policy-servicing and payment services behind Liberty Mutual Mobile, so ID cards, payments and policy changes in the app always match the policy the insurer holds.",
+        "Engineer the RightTrack event services that take trips recorded on the phone (hard braking, acceleration, night driving, mileage), score them and deliver the score that is applied to a policy at renewal.",
+        "Delivered the Accident Assistance workflow: when the phone detects a crash, confirm with the driver, send a tow truck or emergency help, and open the claim's first notice of loss without the customer starting over.",
+        "Embedded data and AI services over policy and claims - RightTrack analytics, claim triage signals and assistants that answer from policy documents - drawing on the document store that holds every policy document and claim photo.",
+        "Maintain the infrastructure as code, CI/CD and access controls behind these services, so customer personal data stays protected and every release passes the same automated tests and reviews."
       ],
-      "notes": "Direct employer. Bullets are RAW MATERIAL (rewritten per JD). Built 2026-12-01 from the user's career table only: the specific systems are INFERRED from Liberty Mutual's public engineering record (serverless-first AWS, RightTrack, mobile app, document store) - confirm before any live submission. The 840 ms to 310 ms figure is mine, not Carolina's."
+      "notes": "Direct employer and ANCHOR. Bullets are RAW MATERIAL in the Rohit/Hansal shape: idea-level, each names RightTrack, Liberty Mutual Mobile, Accident Assistance or the AWS serverless architecture, no stack inventory. Systems SOURCED (libertymutual.com/righttrack, /safedriving, Accident Assistance terms, AWS case studies on serverless-first). The AI clause (claim triage, document assistants) is PLAUSIBLE-BUT-UNSOURCED. Carolina's own team is NOT known - confirm before live submissions. 2026-12-05: reshaped to a stage; the old invented 840 ms to 310 ms latency figure was dropped."
     },
     {
       "company": "EPAM Systems",
@@ -37,39 +36,28 @@
       "bullets": []
     },
     {
-      "company": "BBVA",
-      "location": "Madrid, Spain",
-      "title": "Financial Risk Analyst",
-      "startDate": "Jul 2019",
-      "endDate": "Apr 2023",
-      "bullets": [
-        "Developed and monitored credit risk models (PD, LGD and EAD) for retail mortgage and consumer loan portfolios in Python, SQL and SAS, documenting assumptions and performance for internal model validation.",
-        "Calculated IFRS 9 expected credit loss provisions, including stage allocation, forward-looking macroeconomic scenarios and the management overlays applied during the COVID-19 period.",
-        "Ran adverse and baseline scenarios for supervisory stress testing, reconciling projected losses and capital impact with finance and model owners before submission.",
-        "Automated monthly credit risk reporting with Python and SQL over the risk data warehouse, reducing preparation from five working days to two.",
-        "Built Power BI dashboards for portfolio delinquency, migration matrices and concentration limits used by risk committees to track exposures."
-      ]
-    },
-    {
       "company": "Fintonic",
       "location": "Madrid, Spain",
-      "title": "Software Engineer",
-      "startDate": "Sep 2015",
-      "endDate": "Jun 2019",
+      "title": "Senior Software Engineer",
+      "startDate": "Sep 2016",
+      "endDate": "Apr 2023",
       "bullets": [
-        "Built Java and Spring Boot microservices for Fintonic's account aggregation, connecting users' bank and card accounts and normalizing their transactions into a single view in the mobile app.",
+        "Led backend development of Fintonic's account aggregation platform in Java and Spring Boot, connecting users' bank and card accounts and normalizing their transactions into a single view in the iOS and Android apps.",
+        "Designed the PSD2 account information and payment initiation services, with OAuth 2.0 and strong customer authentication, as Fintonic became the first Spanish fintech authorized by the Bank of Spain for both licences.",
+        "Built the data pipelines and scoring service behind FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
+        "Built the loan marketplace services that matched users with personal-loan offers from partner lenders based on their FinScore, including partner API integrations, eligibility rules and an auditable record of every offer shown.",
         "Developed transaction categorization services that combined rules with machine-learning models in Python, so spending, bank fees and recurring direct debits were grouped automatically.",
-        "Built the data pipelines feeding FinScore, Fintonic's free credit score, from aggregated account signals such as debt-to-income, cash-flow trends and direct-debit behavior.",
-        "Implemented PSD2 account information and payment initiation integrations with OAuth 2.0 and strong customer authentication as Fintonic became authorized by the Bank of Spain.",
-        "Built the alerts service that notified users of unusual charges, new bank fees and low balances through iOS and Android push notifications, with RabbitMQ queues and PostgreSQL storage."
-      ]
+        "Built the alerts service that notified users of unusual charges, new bank fees and low balances through iOS and Android push notifications, with RabbitMQ queues and services running on AWS.",
+        "Mentored engineers and led code and design reviews, and moved services onto Docker-based CI/CD pipelines with automated unit and integration tests before each release."
+      ],
+      "notes": "Senior from the start of this entry (user's table 2026-12-03: Senior Software Engineer Sep 2016 - Apr 2023). Bullets INFERRED from Fintonic's public record: first Spanish fintech authorized by the Bank of Spain for AIS and PIS (fintonic.com), FinScore, loan marketplace, AWS + iOS/Android (third-party tech profiles). Confirm with Carolina."
     },
     {
       "company": "Accenture",
       "location": "Madrid, Spain",
       "title": "Software Engineer",
-      "startDate": "Jul 2012",
-      "endDate": "Aug 2015",
+      "startDate": "Jul 2013",
+      "endDate": "Aug 2016",
       "bullets": [
         "Developed Java EE and Spring applications for banking clients' online banking and back-office systems, from requirements through testing and production release.",
         "Built SOAP and REST integration services between core banking platforms and customer-facing channels, handling message mapping, validation and error handling.",
@@ -91,25 +79,59 @@
     "Observability & Reliability: Amazon CloudWatch, AWS X-Ray, OpenTelemetry, Datadog, Splunk, Prometheus, Grafana, structured logging, distributed tracing, alerting, SLOs, incident response and postmortems",
     "Security & Compliance: OAuth 2.0, OpenID Connect, JWT, SSO, RBAC, IAM least privilege, encryption at rest and in transit, PII protection, audit logging, OWASP Top 10, PCI DSS, SOC 2, GDPR, PSD2 strong customer authentication",
     "Architecture & Distributed Systems: Microservices, serverless and event-driven architecture, domain-driven design, API design and versioning, idempotency, retries with backoff, dead-letter queues, sagas, caching, rate limiting, high availability",
-    "Insurance & Banking Domain: property and casualty insurance, policy servicing, quoting and rating, billing, claims intake (FNOL) and handling, usage-based insurance and telematics, core banking integration, payments, account aggregation, open banking (PSD2)",
-    "Risk & Financial Analytics: credit risk modeling (PD, LGD, EAD), IFRS 9 expected credit loss, stress testing, Basel capital, model validation, portfolio monitoring, SAS, Power BI, Tableau, Excel financial modeling",
+    "Insurance & Banking Domain: property and casualty insurance, policy servicing, quoting and rating, billing, claims intake (FNOL) and handling, usage-based insurance and telematics, core banking integration, payments, account aggregation, open banking (PSD2), credit scoring, consumer lending marketplaces",
     "Testing & Engineering Practices: Git/GitHub, JUnit, Mockito, pytest, Jest, Cypress, Playwright, Selenium, Postman, contract testing (Pact), load testing (k6), TDD, code review, CI/CD, Agile/Scrum, OpenAPI/Swagger documentation"
   ],
   "education": [
     {
       "school": "Universidad Carlos III de Madrid (UC3M), Spain",
-      "degree": "Master's",
-      "field": "Finance",
-      "startDate": "",
-      "endDate": ""
+      "degree": "Bachelor's",
+      "field": "Informatics Engineering",
+      "startDate": "Sep 2008",
+      "endDate": "Jun 2013"
     },
     {
-      "school": "Universidad Carlos III de Madrid (UC3M), Spain",
-      "degree": "Bachelor's",
-      "field": "Computer Science / Informatics Engineering",
+      "school": "Universidad Privada de San Pedro Sula, Honduras",
+      "degree": "Law",
+      "field": "graduated Oct 2000",
       "startDate": "",
       "endDate": ""
     }
   ],
-  "note": "Carolina's profile, built 2026-12-01 from the user's career table and contact sheet (no LinkedIn export seen: the LinkedIn diff in docs/profile-authoring-playbook.md section 2 is still to do). Liberty Mutual is the anchor (direct); EPAM Systems is consulting (engagements from shared.json); BBVA, Fintonic and Accenture print verbatim. All bullets are INFERRED from each employer's public record and the titles given - confirm with Carolina before live submissions. Figures in BBVA (five days to two) and Liberty Mutual (840 ms to 310 ms) are mine."
+  "note": "Carolina's profile. Built 2026-12-01; career REVISED 2026-12-03 from the user's new table: BBVA removed, Fintonic Senior SWE Sep 2016 - Apr 2023, Accenture Jul 2013 - Aug 2016, education = UC3M Informatics Engineering Sep 2008 - Jun 2013 only (Master's in Finance removed; dates now shown since there is no gap). Liberty Mutual is the anchor (direct); EPAM Systems is consulting; Fintonic and Accenture print verbatim. All bullets INFERRED from public records - confirm with Carolina. The Liberty 840 ms to 310 ms figure is mine. 2026-12-04: added otherExperience (Business & Legal: Roatan Luxury Homes Jun 2020-Present, Nova Casa Bienes Raíces Jan 2006-Oct 2020, Legal Practice Nov 2000-Dec 2005; prints verbatim) and the Universidad Privada de San Pedro Sula law degree (graduated Oct 13, 2000).",
+  "otherExperience": {
+    "heading": "Business & Legal Experience",
+    "entries": [
+      {
+        "company": "Roatan Luxury Homes",
+        "location": "Roatán, Honduras",
+        "title": "Founder & Vacation Rental Business Owner",
+        "startDate": "Jun 2020",
+        "endDate": "Present",
+        "bullets": [
+          "Own and run a vacation rental business in Roatán: pricing, reservations, guest communication and online listings.",
+          "Manage the property team, contractors and maintenance, and keep the business's finances and bookkeeping."
+        ]
+      },
+      {
+        "company": "Nova Casa Bienes Raíces",
+        "title": "Founder & Managing Owner",
+        "startDate": "Jan 2006",
+        "endDate": "Oct 2020",
+        "bullets": [
+          "Founded and ran a real estate agency handling residential sales, purchases and rentals for clients.",
+          "Led client relationships, negotiations and closing documentation, drawing on a legal background in contracts and property law."
+        ]
+      },
+      {
+        "company": "Legal Practice",
+        "title": "Lawyer / Attorney",
+        "startDate": "Nov 2000",
+        "endDate": "Dec 2005",
+        "bullets": [
+          "Advised individual and business clients, and drafted and reviewed contracts and legal documents."
+        ]
+      }
+    ]
+  }
 }
