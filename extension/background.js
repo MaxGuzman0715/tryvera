@@ -339,7 +339,12 @@ async function handleGetState({ jobLink }, tabId) {
         // also drop it when both links carry a jobright id and the ids differ:
         // an "Unknown" JobDiva run was riding the tab anchor onto every new job.
         (companyConflict(jobLink, run.company_name) ||
-          (pageJobId && jobIdOf(run.job_link) && jobIdOf(run.job_link) !== pageJobId))
+          (pageJobId && jobIdOf(run.job_link) && jobIdOf(run.job_link) !== pageJobId) ||
+          // Apply → form follows generating within minutes. Another posting's
+          // run that is hours old only reached this page through a long-open
+          // tab's anchor or opener (a Nov 8 Chainguard run showed on a Dec 10
+          // Life360 page whose URL names no company and carries no id).
+          (run.job_link && Date.now() - Date.parse(run.created_at || "") > 12 * 3600 * 1000))
       ) {
         await forgetSession(jobLink, profileId);
         if (tabId != null && (await getTabSession(tabId))?.appId === run.id) await clearTabSession(tabId);
