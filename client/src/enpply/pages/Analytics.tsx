@@ -3,39 +3,56 @@ import type { ApplicationLogEntry, AuthUser } from "../types";
 import { api } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { IconChart } from "../../ui/icons";
+import { APP_TIME_ZONE } from "../timeEt";
 
-const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
 const DAY_MS = 24 * 3600 * 1000;
 
 const RANGE_PRESETS = [7, 14, 30, 60, 90] as const;
 type RangeDays = (typeof RANGE_PRESETS)[number];
 const DEFAULT_RANGE: RangeDays = 30;
 
-function jstStartOfDayUtcMs(d = new Date()): number {
-  const shifted = new Date(d.getTime() + JST_OFFSET_MS);
-  const y = shifted.getUTCFullYear();
-  const m = shifted.getUTCMonth();
-  const day = shifted.getUTCDate();
-  return Date.UTC(y, m, day) - JST_OFFSET_MS;
+// Days, months and weekdays in US Eastern (EST/EDT), the app's one clock.
+const etFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: APP_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", weekday: "short",
+});
+
+function etParts(utcMs: number): { y: number; m: number; d: number; offsetMs: number; weekday: number } {
+  const p: Record<string, string> = {};
+  for (const x of etFmt.formatToParts(new Date(utcMs))) p[x.type] = x.value;
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return { y: +p.year, m: +p.month - 1, d: +p.day, offsetMs: asUtc - Math.floor(utcMs / 1000) * 1000, weekday: WEEKDAY_SHORT.indexOf(p.weekday) };
 }
 
-function jstStartOfMonthUtcMs(d = new Date()): number {
-  const shifted = new Date(d.getTime() + JST_OFFSET_MS);
-  const y = shifted.getUTCFullYear();
-  const m = shifted.getUTCMonth();
-  return Date.UTC(y, m, 1) - JST_OFFSET_MS;
+/** The instant Eastern midnight starts that calendar day (DST-safe). */
+function etMidnight(y: number, m: number, d: number): number {
+  const guess = Date.UTC(y, m, d);
+  return guess - etParts(guess + 12 * 3600 * 1000).offsetMs;
 }
 
-function jstDateLabel(utcMs: number): string {
-  const shifted = new Date(utcMs + JST_OFFSET_MS);
-  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(shifted.getUTCDate()).padStart(2, "0");
-  return `${m}/${d}`;
+function etStartOfDayUtcMs(d = new Date()): number {
+  const p = etParts(d.getTime());
+  return etMidnight(p.y, p.m, p.d);
 }
 
-/** 0 = Sunday, 1 = Monday, ... 6 = Saturday — shifted to JST. */
-function jstWeekday(utcMs: number): number {
-  return new Date(utcMs + JST_OFFSET_MS).getUTCDay();
+/** Start of the Eastern day `n` days before the day starting at `dayStart`. */
+function etDaysBefore(dayStart: number, n: number): number {
+  return etStartOfDayUtcMs(new Date(dayStart - n * DAY_MS + 12 * 3600 * 1000));
+}
+
+function etStartOfMonthUtcMs(d = new Date()): number {
+  const p = etParts(d.getTime());
+  return etMidnight(p.y, p.m, 1);
+}
+
+function etDateLabel(utcMs: number): string {
+  const p = etParts(utcMs);
+  return `${String(p.m + 1).padStart(2, "0")}/${String(p.d).padStart(2, "0")}`;
+}
+
+/** 0 = Sunday, 1 = Monday, ... 6 = Saturday, in Eastern. */
+function etWeekday(utcMs: number): number {
+  return etParts(utcMs).weekday;
 }
 
 const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -97,10 +114,10 @@ export default function Analytics() {
 
   const stats = useMemo(() => {
     const now = new Date();
-    const todayStart = jstStartOfDayUtcMs(now);
-    const weekStart = todayStart - 6 * DAY_MS;
-    const monthStart = jstStartOfMonthUtcMs(now);
-    const windowStart = todayStart - (rangeDays - 1) * DAY_MS;
+    const todayStart = etStartOfDayUtcMs(now);
+    const weekStart = etDaysBefore(todayStart, 6);
+    const monthStart = etStartOfMonthUtcMs(now);
+    const windowStart = etDaysBefore(todayStart, rangeDays - 1);
 
     const total = emptyBucket();
     const status = emptyStatus();
@@ -108,7 +125,7 @@ export default function Analytics() {
     const byUser = new Map<string, { label: string; bucket: Bucket }>();
     const dayBuckets = new Map<number, { total: number; completed: number; failed: number }>();
     for (let i = rangeDays - 1; i >= 0; i--) {
-      dayBuckets.set(todayStart - i * DAY_MS, { total: 0, completed: 0, failed: 0 });
+      dayBuckets.set(etDaysBefore(todayStart, i), { total: 0, completed: 0, failed: 0 });
     }
 
     // In-window aggregates
@@ -161,7 +178,7 @@ export default function Analytics() {
         byUser.set(r.user_id, ub);
       }
 
-      const dayBucketKey = jstStartOfDayUtcMs(new Date(t));
+      const dayBucketKey = etStartOfDayUtcMs(new Date(t));
       const dayCounts = dayBuckets.get(dayBucketKey);
       if (dayCounts) {
         dayCounts.total += 1;
@@ -174,7 +191,7 @@ export default function Analytics() {
         totalInWindow += 1;
         if (klass === "completed") completedInWindow += 1;
         if (klass === "failed") failedInWindow += 1;
-        weekdayCounts[jstWeekday(t)] += 1;
+        weekdayCounts[etWeekday(t)] += 1;
         if (r.company_name) companiesInWindow.add(r.company_name.trim().toLowerCase());
         if (r.role_name) rolesInWindow.add(r.role_name.trim().toLowerCase());
         if (klass === "failed") recentFailures.push(r);
@@ -331,7 +348,7 @@ export default function Analytics() {
         <KpiCard
           label="Peak day"
           value={stats.peakDayCount}
-          subtitle={stats.peakDayCount > 0 ? `on ${jstDateLabel(stats.peakDayKey)}` : undefined}
+          subtitle={stats.peakDayCount > 0 ? `on ${etDateLabel(stats.peakDayKey)}` : undefined}
         />
         <KpiCard
           label="Unique companies"
@@ -393,7 +410,7 @@ export default function Analytics() {
               {stats.window.recentFailures.map((r) => (
                 <tr key={r.id} style={{ borderTop: "1px solid var(--border, #444)" }}>
                   <td className="mono" style={{ fontSize: "0.74rem" }}>
-                    {jstDateLabel(jstStartOfDayUtcMs(new Date(r.created_at)))}
+                    {etDateLabel(etStartOfDayUtcMs(new Date(r.created_at)))}
                   </td>
                   <td style={{ fontSize: "0.78rem" }}>
                     {r.company_name} · {r.role_name}
@@ -573,7 +590,7 @@ function DailyBars({
           return (
             <div
               key={ts}
-              title={`${jstDateLabel(ts)} — total ${total} (ok ${v.completed} / fail ${v.failed})`}
+              title={`${etDateLabel(ts)} — total ${total} (ok ${v.completed} / fail ${v.failed})`}
               style={{
                 display: "flex",
                 flexDirection: "column-reverse",
@@ -625,7 +642,7 @@ function DailyBars({
       >
         {days.map(([ts], i) => (
           <div key={ts} style={{ textAlign: "center", whiteSpace: "nowrap" }}>
-            {tickIndices.has(i) ? jstDateLabel(ts) : ""}
+            {tickIndices.has(i) ? etDateLabel(ts) : ""}
           </div>
         ))}
       </div>

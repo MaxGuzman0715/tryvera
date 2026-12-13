@@ -48,7 +48,7 @@ import { stripMarkdownFence, normalizeDashes } from "./markdownToHtml.js";
 import { projectRoot } from "./paths.js";
 import { assignToolsPerJob, describeConflicts, findToolConflicts } from "./anchorGuard.js";
 import { buildJdToolVocabulary, disciplineDomain, isNamedTool, loadJdToolVocabulary, restoreDroppedJdTools, splitTopLevel, trimSkills } from "./jdTools.js";
-import { jstHmsCompact, jstMonthDayUnderscore, nowJstIso } from "./timeJst.js";
+import { etHmsCompact, etMonthDayUnderscore, etYmdCompact, nowEtIso } from "./timeEt.js";
 import {
   compactLlmErrorForLog,
   formatLlmFailureReason,
@@ -506,7 +506,7 @@ export function slugPart(s: string): string {
 }
 
 /**
- * Relative output folder under `default_output_path`: `MM_DD/profile/TS_company_role` (JST).
+ * Relative output folder under `default_output_path`: `MM_DD/profile/TS_company_role` (US Eastern).
  * With optional recruiter prefix: `MM_DD/profile/Recruiter_TS_company_role`.
  */
 export function makeOutputFolderName(
@@ -516,9 +516,9 @@ export function makeOutputFolderName(
   recruiterName?: string
 ): string {
   const d = new Date();
-  const monDay = jstMonthDayUnderscore(d);
+  const monDay = etMonthDayUnderscore(d);
   const profileSeg = slugPart(resumeProfileId).toLowerCase() || "profile";
-  const ts = jstHmsCompact(d);
+  const ts = etHmsCompact(d);
   // The recruiter is a NAME, and it leads the folder name. A pasted path or URL once
   // produced "CProjectsTryveraoutput09_02_batch003835_Airbnb_U_030412_…", burying the
   // company and role that actually identify the job. Anything shaped like a path or URL is
@@ -1933,7 +1933,7 @@ export async function runGeneration(params: {
       : recruiter_name.trim()
         ? `Recruiter: ${recruiter_name.trim()}`
         : `Link:      (none given)`,
-    `Generated: ${nowJstIso()} JST`,
+    `Generated: ${nowEtIso()} ET`,
     "",
     "-".repeat(72),
     "",
@@ -2366,7 +2366,7 @@ ${report}`;
   const resolvedRoleName = params.reuseFolder?.priorRoleName?.trim()
     ? params.reuseFolder.priorRoleName.trim()
     : extraction.role_name;
-  const resolvedCreatedAt = params.reuseFolder?.priorCreatedAt ?? nowJstIso();
+  const resolvedCreatedAt = params.reuseFolder?.priorCreatedAt ?? nowEtIso();
   const quickReference =
     params.reuseFolder?.priorQuickReference ?? { what_to_remember: [], top_talking_points: [] };
 
@@ -2449,10 +2449,7 @@ ${report}`;
 }
 
 export function newAppId(): string {
+  // Eastern like every other stamp, not the machine's own clock (a VPS runs on UTC).
   const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(
-    d.getMinutes()
-  )}${pad(d.getSeconds())}`;
-  return `app_${stamp}_${randomUUID().slice(0, 8)}`;
+  return `app_${etYmdCompact(d)}_${etHmsCompact(d)}_${randomUUID().slice(0, 8)}`;
 }

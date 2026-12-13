@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { answerPoliciesDir } from "./paths.js";
-import { nowJstIso } from "./timeJst.js";
+import { nowEtIso } from "./timeEt.js";
 
 /**
  * Per-PROFILE answering policies for the Tryvify extension. A policy is a
@@ -60,7 +60,7 @@ async function readPoliciesFile(profileId: string): Promise<PoliciesFile> {
             id: String(it?.id ?? "").trim() || crypto.randomUUID(),
             text: String(it?.text ?? "").trim(),
             enabled: it?.enabled !== false,
-            updated_at: String(it?.updated_at ?? "").trim() || nowJstIso(),
+            updated_at: String(it?.updated_at ?? "").trim() || nowEtIso(),
           }))
           .filter((it) => it.text)
       : [];
@@ -82,7 +82,7 @@ export async function getAnswerPolicies(profileId: string): Promise<AnswerPolicy
   const merged = [...file.items];
   for (const text of DEFAULT_POLICIES) {
     if (!have.has(text.trim())) {
-      merged.push({ id: crypto.randomUUID(), text, enabled: true, updated_at: nowJstIso() });
+      merged.push({ id: crypto.randomUUID(), text, enabled: true, updated_at: nowEtIso() });
     }
   }
   await writeAnswerPolicies(profileId, merged);
@@ -142,7 +142,7 @@ export async function upsertAnswerPolicy(
           ...items[idx],
           text,
           enabled: policy.enabled !== undefined ? Boolean(policy.enabled) : items[idx].enabled,
-          updated_at: nowJstIso(),
+          updated_at: nowEtIso(),
         };
       }
     }
@@ -153,7 +153,7 @@ export async function upsertAnswerPolicy(
         id: crypto.randomUUID(),
         text,
         enabled: policy.enabled !== undefined ? Boolean(policy.enabled) : true,
-        updated_at: nowJstIso(),
+        updated_at: nowEtIso(),
       });
     }
   }

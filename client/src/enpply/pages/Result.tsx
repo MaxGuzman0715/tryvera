@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { FALLBACK_THEME_OPTIONS, normalizeThemeId } from "../themes";
 import { api } from "../api";
 import type { FollowupQa, LlmProvider, MatchScoreSummary, ResultJson } from "../types";
-import { formatDateTimeJst } from "../timeJst";
+import { formatDateTime } from "../timeEt";
 import { getAutoDownloadRecord, type AutoDownloadRecord } from "../autoDownload";
 import { reviveGenerationToast, upsertGenerationToast } from "../generationToasts";
 import CopyButton from "../components/CopyButton";
@@ -354,7 +354,7 @@ export default function Result() {
 
       <div className="card">
         <h2>Overview</h2>
-        <p className="mono">Generated (JST): {formatDateTimeJst(data.created_at)}</p>
+        <p className="mono">Generated (ET): {formatDateTime(data.created_at)}</p>
 
         <div style={{ marginTop: "0.75rem" }}>
           <p className="sub" style={{ marginBottom: "0.35rem" }}>

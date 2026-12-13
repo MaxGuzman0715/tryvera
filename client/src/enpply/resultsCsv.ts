@@ -4,7 +4,7 @@
 // narrowing applied here.
 
 import type { ApplicationLogEntry } from "./types";
-import { formatDateTimeJst } from "./timeJst";
+import { formatDateTime } from "./timeEt";
 
 /** RFC-4180 field quoting: wrap in quotes and double any embedded quotes. */
 function csvCell(value: unknown): string {
@@ -14,7 +14,7 @@ function csvCell(value: unknown): string {
 }
 
 const COLUMNS: Array<{ header: string; get: (r: ApplicationLogEntry) => unknown }> = [
-  { header: "Created (JST)", get: (r) => formatDateTimeJst(String(r.created_at)) },
+  { header: "Created (ET)", get: (r) => formatDateTime(String(r.created_at)) },
   { header: "Created (ISO)", get: (r) => r.created_at },
   { header: "Company", get: (r) => r.company_name },
   { header: "Role", get: (r) => r.role_name },

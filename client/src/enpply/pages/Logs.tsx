@@ -12,7 +12,7 @@ import {
 } from "@tanstack/react-table";
 import { api } from "../api";
 import type { ApplicationLogEntry, AuthUser, InterviewSummary, PipelineStage } from "../types";
-import { formatDateTimeJst } from "../timeJst";
+import { formatDateTime } from "../timeEt";
 import { dismissGenerationToastById } from "../generationToasts";
 import { getAutoDownloadRecord } from "../autoDownload";
 import { useAuth } from "../auth/AuthContext";
@@ -273,7 +273,7 @@ export default function Logs() {
           return <CopyButton text={toShow} label="Copy path" title={`Copy ${toShow}`} />;
         },
       },
-      { accessorKey: "created_at", header: "Created", cell: (ctx) => <span className="mono">{formatDateTimeJst(String(ctx.getValue()))}</span> },
+      { accessorKey: "created_at", header: "Created", cell: (ctx) => <span className="mono">{formatDateTime(String(ctx.getValue()))}</span> },
       ...(isAdmin
         ? [
             {

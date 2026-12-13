@@ -156,7 +156,7 @@ import {
 import { USER_MESSAGE_LLM_FALLBACK, warnIfLlmKeyLooksInvalid } from "./llmLog.js";
 import { createVerboseLogger, isVerboseEnabled } from "./verboseLog.js";
 import { logLlmConfig, getLlmClientForConfig, getLlmModelForConfig, defaultModelForProvider } from "./llmClient.js";
-import { jstYmdCompact, nowJstIso } from "./timeJst.js";
+import { etYmdCompact, nowEtIso } from "./timeEt.js";
 import {
   resolveUser,
   requireAuth,
@@ -758,7 +758,7 @@ async function removeDirIfExists(dir: string): Promise<void> {
 }
 
 async function nextRunUuid(profileId: string): Promise<string> {
-  const ymd = jstYmdCompact();
+  const ymd = etYmdCompact();
   const rows = await listApplications();
   const prefix = `${profileId}-${ymd}-`;
   let max = 0;
@@ -1284,7 +1284,7 @@ app.post<{ id: string }>("/api/applications/:id/qa", requireAuth, async (req, re
         .status(422)
         .json({ error: "No questions detected in the input. Try rephrasing as one or more questions." });
     }
-    const askedAt = nowJstIso();
+    const askedAt = nowEtIso();
     const items = pairs.map((p) => ({ ...p, llm, asked_at: askedAt }));
     await patchResultJsonExtras(req.params.id, (data) => {
       const prior = Array.isArray(data.followups) ? (data.followups as unknown[]) : [];
@@ -1317,7 +1317,7 @@ app.post<{ id: string }>("/api/applications/:id/match-score", requireAuth, async
       result: loaded.result,
       llm,
     });
-    const summary = { ...score, llm, computed_at: nowJstIso() };
+    const summary = { ...score, llm, computed_at: nowEtIso() };
     await patchResultJsonExtras(req.params.id, (data) => {
       data.match_score = summary;
     });
@@ -1854,7 +1854,7 @@ app.post("/api/applications/qa-create", requireAuth, async (req, res) => {
 
     const appId = newAppId();
     const runUuid = await nextRunUuid(body.resume_profile);
-    const createdAt = nowJstIso();
+    const createdAt = nowEtIso();
     await appendApplication({
       id: appId,
       run_uuid: runUuid,
@@ -1970,7 +1970,7 @@ app.post("/api/applications/generate", requireAuth, async (req, res) => {
 
     const appId = newAppId();
     const runUuid = await nextRunUuid(body.resume_profile);
-    const createdAt = nowJstIso();
+    const createdAt = nowEtIso();
 
     // Log-only manual mode: no résumé/CV requested AND a company+role were typed
     // by hand → skip the extraction LLM and use those values verbatim.
@@ -2262,7 +2262,7 @@ app.post("/api/applications/generate-batch", requireAuth, async (req, res) => {
       `[enpply] HTTP POST /api/applications/generate-batch batch=${batchId} profiles=${ids.join(",")} user=${req.user!.id} jobDescChars=${body.job_description.length}`
     );
 
-    const createdAt = nowJstIso();
+    const createdAt = nowEtIso();
     for (const p of planned) {
       await appendApplication({
         id: p.appId,

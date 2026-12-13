@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { profileAnswersDir } from "./paths.js";
-import { nowJstIso } from "./timeJst.js";
+import { nowEtIso } from "./timeEt.js";
 
 /**
  * Per-PROFILE reusable answers for the Tryvify extension. When a user marks a
@@ -84,7 +84,7 @@ export async function getProfileAnswers(profileId: string): Promise<ProfileAnswe
   const merged = [...file.items];
   for (const d of DEFAULT_REUSABLE_ANSWERS) {
     if (!have.has(normalizeQuestion(d.question))) {
-      merged.push({ question: d.question, answer: d.answer, updated_at: nowJstIso() });
+      merged.push({ question: d.question, answer: d.answer, updated_at: nowEtIso() });
     }
   }
   merged.sort((a, b) => a.question.localeCompare(b.question));
@@ -122,7 +122,7 @@ export async function upsertProfileAnswer(
     (it) => normalizeQuestion(it.question) !== key,
   );
   const trimmed = String(answer || "").trim();
-  if (trimmed) items.push({ question: q, answer: trimmed, updated_at: nowJstIso() });
+  if (trimmed) items.push({ question: q, answer: trimmed, updated_at: nowEtIso() });
   items.sort((a, b) => a.question.localeCompare(b.question));
   await writeProfileAnswers(profileId, items);
   return items;

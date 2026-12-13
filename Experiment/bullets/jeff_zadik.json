@@ -6,8 +6,8 @@
     "email": "jeffery.zadik@outlook.com",
     "phone": "+1 (713) 231-6250",
     "location": "Houston, TX, United States",
-    "linkedin": "https://www.linkedin.com/in/jeff-family/",
-    "summary": "Senior Software Engineer with 13 years building backend services, data pipelines, cloud platforms and enterprise software at PROS, Accenture, Hewlett Packard Enterprise and BMC Software. Experienced across Java and Spring Boot microservices, Python, Go, C# and .NET, TypeScript and SQL, Azure and AWS, streaming and batch data pipelines, machine learning in production, REST API design and CI/CD. Builds real-time pricing, offer and AI retailing services for airlines at PROS today, after six years delivering client platforms at Accenture and earlier work on infrastructure management and IT operations software."
+    "summary": "Senior Software Engineer with 13 years building backend services, data pipelines, cloud platforms and enterprise software at PROS, Accenture, Hewlett Packard Enterprise and BMC Software. Experienced across Java and Spring Boot microservices, Python, Go, C# and .NET, TypeScript and SQL, Azure and AWS, streaming and batch data pipelines, machine learning in production, REST API design and CI/CD. Builds real-time pricing, offer and AI retailing services for airlines at PROS today, after six years delivering client platforms at Accenture and earlier work on infrastructure management and IT operations software.",
+    "linkedin": "https://www.linkedin.com/in/jeff-zadik-47924196/"
   },
   "experience": [
     {
@@ -33,8 +33,8 @@
       "title": "Senior Software Engineer",
       "startDate": "Sep 2018",
       "endDate": "Dec 2024",
-      "consulting": true,
-      "bullets": []
+      "bullets": [],
+      "consulting": true
     },
     {
       "company": "Hewlett Packard Enterprise",
@@ -90,20 +90,8 @@
       "field": "",
       "startDate": "",
       "endDate": ""
-    },
-    {
-      "school": "Stephen F. Austin State University",
-      "degree": "",
-      "field": "Journalism",
-      "startDate": "",
-      "endDate": ""
     }
   ],
-  "bulletCounts": {
-    "direct": 8,
-    "consulting": 10
-  },
-  "note": "2026-12-05: skills rebuilt to the Hansal/Rohit level (14 lines; full AI & ML, Generative & Agentic AI, Data Engineering, MLOps lines) on the user's instruction that Jeff must apply to data engineering and AI/ML jobs and has these skills. 2026-12-05 (final): anchor is PROS - a brief switch to SolarWinds was the user's mistake and was reverted; anchor rebuilt from the user's PROS product list (Kairos, Real-Time Dynamic Pricing, Shopping & Merchandising, Revenue Management); summary, AI, cloud (Azure first) and a Pricing, Revenue Management & Airline Retailing skill line written for PROS. 2026-12-04: education set by the user (University of Houston B.S. in Computer Science; Stephen F. Austin State University, Journalism) with NO years on purpose - do not add dates. bulletCounts: 8 PROS bullets, 10 Accenture bullets. Jeff's job-application profile, built 2026-12-03 from the user's career table (PROS Jan 2025-Present, Accenture Sep 2018-Dec 2024, HPE Sep 2016-Aug 2018, BMC Jul 2013-Aug 2016, all Houston; University of Houston B.S. CS Sep 2009-May 2013). REPLACES the career in the hand-built AI-training résumé of 2026-12-01 (Definitive Healthcare / Braze / Uber Eats / Deloitte / Texas Tech), which is now stale. NO Snorkel here: job-application résumés leave AI-training work out. PROS is the anchor (direct); Accenture is consulting (engagements from shared.json); HPE and BMC print verbatim. All bullets INFERRED from public records - confirm with Jeff. 2026-12-04: added otherExperience (Real Estate & Business: Jeffrey David Real Estate Group LLC President Jan 2018-Present; Degeurin Realty Real Estate Agent Mar 2019-Present; verbatim) and Stephen F. Austin State University, Journalism (no dates/degree given).",
   "otherExperience": {
     "heading": "Real Estate & Business Experience",
     "entries": [
@@ -129,5 +117,10 @@
         ]
       }
     ]
-  }
+  },
+  "bulletCounts": {
+    "direct": 8,
+    "consulting": 10
+  },
+  "note": "2026-12-05: skills rebuilt to the Hansal/Rohit level (14 lines; full AI & ML, Generative & Agentic AI, Data Engineering, MLOps lines) on the user's instruction that Jeff must apply to data engineering and AI/ML jobs and has these skills. 2026-12-05 (final): anchor is PROS - a brief switch to SolarWinds was the user's mistake and was reverted; anchor rebuilt from the user's PROS product list (Kairos, Real-Time Dynamic Pricing, Shopping & Merchandising, Revenue Management); summary, AI, cloud (Azure first) and a Pricing, Revenue Management & Airline Retailing skill line written for PROS. 2026-12-04: education set by the user (University of Houston B.S. in Computer Science; Stephen F. Austin State University, Journalism) with NO years on purpose - do not add dates. bulletCounts: 8 PROS bullets, 10 Accenture bullets. Jeff's job-application profile, built 2026-12-03 from the user's career table (PROS Jan 2025-Present, Accenture Sep 2018-Dec 2024, HPE Sep 2016-Aug 2018, BMC Jul 2013-Aug 2016, all Houston; University of Houston B.S. CS Sep 2009-May 2013). REPLACES the career in the hand-built AI-training résumé of 2026-12-01 (Definitive Healthcare / Braze / Uber Eats / Deloitte / Texas Tech), which is now stale. NO Snorkel here: job-application résumés leave AI-training work out. PROS is the anchor (direct); Accenture is consulting (engagements from shared.json); HPE and BMC print verbatim. All bullets INFERRED from public records - confirm with Jeff. 2026-12-04: added otherExperience (Real Estate & Business: Jeffrey David Real Estate Group LLC President Jan 2018-Present; Degeurin Realty Real Estate Agent Mar 2019-Present; verbatim) and Stephen F. Austin State University, Journalism (no dates/degree given)."
 }
